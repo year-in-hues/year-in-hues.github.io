@@ -535,7 +535,8 @@
     }
     #mosaic {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      gap: 1.923077%;
+      background: #191919;
     }
     #mosaic button {
       padding: 0;
@@ -979,12 +980,18 @@
         <section class="stage">
           <canvas
             id="grid"
-            width="1620"
-            height="1620"
+            width="1872"
+            height="1872"
             aria-label="排版预览"
           ></canvas>
           <div class="caption">
-            <span>点击照片调整构图</span><span id="mode"></span>
+            <button
+              id="theme"
+              type="button"
+              style="font-size: 13px; padding: 4px 9px"
+            >
+              切换浅色预览</button
+            ><span id="mode"></span>
           </div>
         </section>
         <aside>
@@ -1052,6 +1059,16 @@
               </details>
             </div>
             <h3>2　自动排版，点图微调</h3>
+            <label
+              >小图间距　<select id="spacing" aria-label="小图间距">
+                <option value="film">宽间距 · 朋友圈</option>
+                <option value="medium">中等间距</option>
+                <option value="compact">紧凑 · 原版</option>
+              </select></label
+            >
+            <p class="note">
+              九张大图之间的空隙仅供预览，发布时由朋友圈自动添加。
+            </p>
             <div class="row">
               <button id="auto">一键优化</button
               ><button id="undo" disabled>撤销</button
@@ -1284,7 +1301,27 @@
       $("status").textContent = s;
       $("editMsg").textContent = s;
     }
-    function geometry(n, size) {
+    const spacingModes = ["film", "medium", "compact"];
+    function geometry(n, size, spacing = $("spacing").value) {
+      if (spacing !== "compact") {
+        const [cols, rows] = layouts[n],
+          gap = spacing === "film" ? 0.06 : 0.03;
+        // Moments adds the space between square posts. Only encode the inner gutters.
+        const w = (1 - (cols - 1) * gap) / cols,
+          h = 1 / rows - (n === 108 ? gap : (gap * (rows - 1)) / rows);
+        return Array.from({ length: n / 9 }, (_, i) => {
+          const left = (i % cols) * (w + gap),
+            top = Math.floor(i / cols) * (h + gap) + (n === 108 ? gap / 2 : 0);
+          const x = Math.round(left * size),
+            y = Math.round(top * size);
+          return [
+            x,
+            y,
+            Math.round((left + w) * size) - x,
+            Math.round((top + h) * size) - y,
+          ];
+        });
+      }
       const [cols, rows] = layouts[n],
         gap = Math.round(size * 0.009);
       const w = Math.floor((size - (cols + 1) * gap) / cols),
@@ -1496,11 +1533,22 @@
       slots = next;
       select(-1);
     }
+    let lightPreview = false;
+    $("theme").onclick = () => {
+      lightPreview = !lightPreview;
+      $("theme").textContent = lightPreview ? "切换深色预览" : "切换浅色预览";
+      preview();
+    };
+    $("spacing").onchange = () => preview();
+    function gridMetrics() {
+      const s = Math.round($("grid").width / 3.12);
+      return { s, pitch: ($("grid").width - s) / 2 };
+    }
     function preview(mark = true) {
       const c = $("grid"),
         ctx = c.getContext("2d"),
-        s = c.width / 3;
-      ctx.fillStyle = "#0b0b0c";
+        { s, pitch } = gridMetrics();
+      ctx.fillStyle = lightPreview ? "#fff" : "#191919";
       ctx.fillRect(0, 0, c.width, c.height);
       if (!slots.length) {
         ctx.fillStyle = "#eeeeea";
@@ -1516,11 +1564,14 @@
         return;
       }
       const boxes = geometry(slots.length, s);
+      ctx.fillStyle = "#0b0b0c";
+      for (let j = 0; j < 9; j++)
+        ctx.fillRect((j % 3) * pitch, Math.floor(j / 3) * pitch, s, s);
       slots.forEach((p, i) => {
         const j = Math.floor(i / boxes.length),
           r = boxes[i % boxes.length].slice();
-        r[0] += (j % 3) * s;
-        r[1] += Math.floor(j / 3) * s;
+        r[0] += (j % 3) * pitch;
+        r[1] += Math.floor(j / 3) * pitch;
         draw(ctx, p.thumb, p, r);
         grade(ctx, r, j);
         if (mark && (p.locked || i === selected)) {
@@ -1584,13 +1635,20 @@
     $("grid").onclick = (e) => {
       if (!slots.length || busy) return;
       const r = e.target.getBoundingClientRect(),
-        x = (3 * (e.clientX - r.left)) / r.width,
-        y = (3 * (e.clientY - r.top)) / r.height;
-      const [w, h] = layouts[slots.length],
-        i =
-          (Math.floor(y) * 3 + Math.floor(x)) * w * h +
-          Math.floor((y % 1) * h) * w +
-          Math.floor((x % 1) * w);
+        { s, pitch } = gridMetrics();
+      const x = ((e.clientX - r.left) * e.target.width) / r.width,
+        y = ((e.clientY - r.top) * e.target.height) / r.height;
+      const boxes = geometry(slots.length, s),
+        k = boxes.findIndex(
+          ([l, t, w, h]) =>
+            x % pitch >= l &&
+            x % pitch < l + w &&
+            y % pitch >= t &&
+            y % pitch < t + h,
+        );
+      if (k < 0) return;
+      const i =
+        (Math.floor(y / pitch) * 3 + Math.floor(x / pitch)) * boxes.length + k;
       if (!slots[i]) return;
       if (swapping) {
         if (slots[i].locked || slots[selected].locked)
@@ -2032,9 +2090,9 @@
           const b = document.createElement("button"),
             a = canvas(600),
             ctx = a.getContext("2d");
-          ctx.fillStyle = "#111";
+          ctx.fillStyle = "#0b0b0c";
           ctx.fillRect(0, 0, 600, 600);
-          geometry(108, 600).forEach((r, i) => {
+          geometry(108, 600, "film").forEach((r, i) => {
             const p = set[j * 12 + i];
             draw(ctx, p.thumb, p, r);
           });
@@ -2045,6 +2103,7 @@
         }
       if (!example) return;
       pool = set;
+      $("spacing").value = "film";
       slots = pool.slice();
       $("count").value = "0";
       $("tone").value = 40;
@@ -2142,7 +2201,7 @@
           src +
           "制作 " +
           y +
-          " 年色彩九宫格。先检查连接和权限，全程只在本机处理，不向模型发送照片、路径、清单或预览。自动去重、校平、按冷暖排版，优先选 108 张。把总览和 9 张高清图保存到本机。不能本地执行时，请逐步指导我使用离线选片台。";
+          " 年色彩九宫格。先检查连接和权限，全程只在本机处理，不向模型发送照片、路径、清单或预览。自动去重、校平、按冷暖排版，优先选 108 张，使用朋友圈宽间距。把总览和 9 张高清图保存到本机。不能本地执行时，请逐步指导我使用离线选片台。";
       const tasks = [
         "",
         "只检查" +
@@ -2209,6 +2268,7 @@
       const data = {
         format: $("format").value.toLowerCase(),
         tone: +$("tone").value,
+        spacing: $("spacing").value,
         size: +$("size").value,
         slots: slots.map(({ key, x, y, rotate, locked }) => ({
           key,
@@ -2233,9 +2293,16 @@
         const f = e.target.files[0];
         e.target.value = "";
         if (!f) return;
-        const { format, size, tone, slots: items } = JSON.parse(await f.text());
+        const {
+          format,
+          size,
+          tone,
+          spacing = "compact",
+          slots: items,
+        } = JSON.parse(await f.text());
         const by = new Map(pool.map((p) => [p.key, p]));
         if (
+          !spacingModes.includes(spacing) ||
           by.size !== pool.length ||
           !Array.isArray(items) ||
           ![108, 81, 36, 9].includes(items.length) ||
@@ -2271,6 +2338,7 @@
         pool.forEach((p) => (p.locked = false));
         slots = next.map(({ p, ...a }) => Object.assign(p, a));
         $("format").value = format.toUpperCase();
+        $("spacing").value = spacing;
         $("tone").value = tone;
         $("size").value = size;
         $("count").value = slots.length;
