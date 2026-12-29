@@ -770,6 +770,261 @@
         margin-bottom: 20px;
       }
     }
+    .post {
+      --bg: #191919;
+      --name: #91a7c6;
+      --ink: #ededed;
+      --time: #969696;
+      --tile: #2a2a2a;
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 10.7% minmax(0, 1fr);
+      column-gap: 3.4%;
+      padding: 5.2% 6.5% 4.5% 4.8%;
+      font:
+        16px/1.4 -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        sans-serif;
+      box-shadow:
+        0 0 0 1px #0000000e,
+        0 10px 32px #0000000a;
+      text-align: left;
+    }
+    .post.day {
+      --bg: white;
+      --ink: #161616;
+      --name: #556b92;
+      --time: #777;
+      --tile: #f4f5f7;
+    }
+    .post .face {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 13%;
+    }
+    .post .author {
+      color: var(--name);
+      font-size: 1.11em;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .post .message {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 3px 0 0.68em;
+      font-size: 1.08em;
+    }
+    .post .time {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 1em;
+      color: var(--time);
+      font-size: 0.86em;
+    }
+    .post .moreDots {
+      margin-left: auto;
+      color: var(--name);
+      background: var(--tile);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35em;
+      height: 1.4em;
+      gap: 0.23em;
+    }
+    .moreDots:after,
+    .moreDots:before {
+      content: "";
+      width: 0.37em;
+      height: 0.37em;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    .post #mosaic {
+      background: var(--bg);
+    }
+    .post #mosaic button {
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    #home figure {
+      min-width: 0;
+    }
+    #home .caption {
+      flex-wrap: wrap;
+      gap: 6px;
+      letter-spacing: normal;
+      font-size: 13px;
+    }
+    #home .caption button,
+    #studio #theme,
+    #viewMode {
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    #studio .stage {
+      width: min(100%, 73vh);
+    }
+    #studio .stage.social {
+      width: min(100%, 80vh);
+    }
+    .stage.social #grid {
+      cursor: pointer;
+    }
+    #studio .stage:not(.social) .post,
+    #studio .stage:not(.social) .post > div {
+      display: contents;
+    }
+    .stage:not(.social) .identity {
+      display: none;
+    }
+    #studio .stage.social #grid {
+      cursor: default;
+    }
+    #studio .stage .caption {
+      margin: 8px 0 14px;
+    }
+    #studio .stage .caption button:first-child {
+      background: #252525;
+      color: white;
+    }
+    #studio .stage .caption #mode {
+      margin-left: auto;
+    }
+    #profile input:not([type="file"]),
+    #profile textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #d8d8d4;
+      padding: 7px 10px;
+      margin: 5px 0;
+      font: inherit;
+      resize: vertical;
+    }
+    #profile label {
+      font-size: 14px;
+      display: block;
+    }
+    #profile .row {
+      align-items: flex-end;
+    }
+    #profile .row label {
+      flex: 1;
+      min-width: 115px;
+    }
+    #profile .row button {
+      margin-bottom: 5px;
+    }
+    #colorGrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      width: 55px;
+      aspect-ratio: 1;
+      flex: none;
+    }
+    #colorGrid span {
+      border-radius: 3px;
+    }
+    #studio .paletteBar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+    }
+    .paletteBar > div:last-child {
+      display: grid;
+      flex: 1;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .paletteBar select {
+      min-width: 0;
+      width: 100%;
+      padding: 8px 18px 8px 6px;
+      font-size: 13px;
+    }
+    #targetChip {
+      display: inline-block;
+      vertical-align: middle;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    #editor #eachTone {
+      background: #f0f1ed;
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    #editor #eachTone label {
+      margin: 6px 0;
+    }
+    #eachTone button {
+      font-size: 13px;
+      padding: 5px 8px;
+      background: white;
+    }
+    #eachTone input {
+      margin: 5px 0;
+    }
+    #studio #eachTone .row {
+      margin: 4px 0 9px;
+    }
+    @media (max-width: 850px) {
+      #home figure {
+        width: min(100%, 490px);
+        margin: auto;
+      }
+      .post {
+        font-size: clamp(13px, 3.9vw, 16px);
+      }
+      #home .caption {
+        font-size: 12px;
+      }
+      #home .caption button {
+        padding: 4px 8px;
+      }
+      #studio .stage.social {
+        width: 100%;
+      }
+      #studio .stage .caption #mode {
+        font-size: 11px;
+      }
+      #studio .stage .caption {
+        gap: 4px;
+      }
+      #home .caption button,
+      #studio #theme,
+      #viewMode {
+        font-size: 12px;
+        padding: 5px 8px;
+      }
+    }
+    @media (min-width: 851px) {
+      #studio .stage.social {
+        position: relative;
+        top: 0;
+        width: min(100%, 67vh);
+      }
+    }
+    #studio .stage.social .message:empty {
+      margin: 0 0 8px;
+    }
+    #studio .stage.social #grid {
+      cursor: pointer;
+    }
+    #studio #profile textarea {
+      display: block;
+    }
   </style>
   <nav>
     <a href="#home" class="brand"
@@ -864,9 +1119,19 @@
           </div>
         </div>
         <figure>
-          <div id="mosaic" aria-label="朋友圈九宫格示例"></div>
+          <div class="post" id="homePost">
+            <img id="homeFace" class="identity face" alt="头像" />
+            <div>
+              <div class="identity author" id="homeName">小满</div>
+              <div class="identity message" id="homeText">我的年度相册 📷</div>
+              <div id="mosaic" aria-label="朋友圈九宫格示例"></div>
+              <div class="identity time">
+                刚刚<span class="moreDots" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
           <figcaption class="caption">
-            <span>108 张 AI 样片 · 每格 12 张</span
+            <span>108 张 AI 样片</span><button id="homeTheme">浅色模式</button
             ><a class="link" href="#studio" id="try">用样片试做 ↗</a>
           </figcaption>
         </figure>
@@ -977,14 +1242,11 @@
       </div>
       <input type="file" hidden id="planFile" accept=".json" />
       <div class="desk">
-        <section class="stage">
-          <canvas
-            id="grid"
-            width="1872"
-            height="1872"
-            aria-label="排版预览"
-          ></canvas>
+        <section class="stage" id="stage">
           <div class="caption">
+            <button id="viewMode" type="button" aria-pressed="false">
+              朋友圈预览
+            </button>
             <button
               id="theme"
               type="button"
@@ -992,6 +1254,37 @@
             >
               切换浅色预览</button
             ><span id="mode"></span>
+          </div>
+          <div class="post" id="studioPost">
+            <img id="postFace" class="identity face" alt="头像" />
+            <div>
+              <div class="identity author" id="postName">小满</div>
+              <div class="identity message" id="postText">我的年度相册 📷</div>
+              <canvas
+                id="grid"
+                width="1872"
+                height="1872"
+                aria-label="排版预览"
+              ></canvas>
+              <div class="identity time">
+                刚刚<span class="moreDots" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div id="profile" hidden>
+            <div class="row">
+              <button id="faceBtn">更换头像</button
+              ><input type="file" id="faceFile" accept="image/*" hidden /><label
+                >昵称<input id="nickname" maxlength="30" value="小满" /></label
+              ><button id="resetPost">恢复示例</button>
+            </div>
+            <label
+              >文案<textarea id="captionText" maxlength="600" rows="2">
+我的年度相册 📷</textarea>
+            </label>
+            <p class="note">
+              头像、昵称和文案仅供本机预览，不写入成品或清单。点图返回调图。
+            </p>
           </div>
         </section>
         <aside>
@@ -1043,6 +1336,13 @@
                 <button id="pin">锁定</button><button id="swap">交换位置</button
                 ><button id="reset">复位裁切</button>
               </div>
+              <div id="eachTone">
+                <div class="row">
+                  <button id="matchColor">
+                    <i id="targetChip"></i>匹配本格色调</button
+                  ><button id="clearColor">重置单张调色</button>
+                </div>
+              </div>
               <label
                 >水平位置<input type="range" min="0" max="100" id="x"
               /></label>
@@ -1059,6 +1359,14 @@
               </details>
             </div>
             <h3>2　自动排版，点图微调</h3>
+            <div class="paletteBar">
+              <div id="colorGrid" aria-label="九格目标色"></div>
+              <div>
+                <select id="palette" aria-label="配色预设"></select
+                ><select id="direction" aria-label="渐变方向"></select>
+              </div>
+            </div>
+            <p class="note">切换配色或方向只排列已选照片。点图可单独调色。</p>
             <label
               >小图间距　<select id="spacing" aria-label="小图间距">
                 <option value="film">宽间距 · 朋友圈</option>
@@ -1140,18 +1448,27 @@
       lastEdit = {
         slots: slots.slice(),
         tone: $("tone").value,
-        values: pool.map(({ x, y, rotate, locked }) => ({
-          x,
-          y,
-          rotate,
-          locked,
-        })),
+        palette,
+        direction,
+        values: pool.map(
+          ({ x, y, rotate, locked, warmth, saturation, exposure, match }) => ({
+            warmth,
+            saturation,
+            exposure,
+            match,
+            x,
+            y,
+            rotate,
+            locked,
+          }),
+        ),
       };
       $("undo").disabled = false;
     }
     $("undo").onclick = () => {
       if (!lastEdit) return tell("暂无可撤销的操作。");
       slots = lastEdit.slots;
+      setColors(lastEdit.palette, lastEdit.direction);
       $("tone").value = lastEdit.tone;
       $("count").value = slots.length;
       lastEdit.values.forEach((v, i) => Object.assign(pool[i], v));
@@ -1273,8 +1590,8 @@
     };
 
     const layouts = { 108: [3, 4], 81: [3, 3], 36: [2, 2], 9: [1, 1] };
-    const targets = [229, 208, 181, 163, 117, 64, 42, 24, 1];
-    const tints = [
+
+    const classicTint = [
       [-6, -1, 14],
       [-7, 1, 11],
       [-12, 7, 7],
@@ -1285,6 +1602,157 @@
       [13, 1, -9],
       [14, -5, -5],
     ];
+    const palettes = {
+      classic: ["蓝绿橙红", [229, 208, 181, 163, 117, 64, 42, 24, 1]],
+      sunset: ["日落晚霞", [248, 265, 288, 320, 348, 5, 19, 31, 46]],
+      sea: ["森林海岸", [73, 93, 122, 149, 166, 181, 193, 209, 228]],
+      autumn: ["金秋枫叶", [134, 95, 70, 51, 40, 29, 17, 7, 352]],
+      night: ["蓝紫霓虹", [180, 195, 213, 232, 254, 273, 296, 316, 338]],
+    };
+    const flows = {
+      down: ["从上到下", [0, 1, 2, 3, 4, 5, 6, 7, 8]],
+      up: ["从下到上", [6, 7, 8, 3, 4, 5, 0, 1, 2]],
+      right: ["从左到右", [0, 3, 6, 1, 4, 7, 2, 5, 8]],
+      left: ["从右到左", [6, 3, 0, 7, 4, 1, 8, 5, 2]],
+      diag: ["左上到右下", [0, 1, 3, 2, 4, 6, 5, 7, 8]],
+      back: ["右下到左上", [8, 7, 5, 6, 4, 2, 3, 1, 0]],
+      snake: ["蛇形渐变", [0, 1, 2, 5, 4, 3, 6, 7, 8]],
+      ring: ["中心向外", [6, 2, 5, 3, 0, 1, 7, 4, 8]],
+    };
+    let palette = "classic",
+      direction = "down",
+      targets,
+      tints,
+      levels,
+      neutral;
+    function tintAt(h) {
+      const rgb = [0, 120, 240].map((a) => Math.cos(((h - a) * Math.PI) / 180));
+      return rgb.map((v) => Math.round(v * 15));
+    }
+    function setColors(p, d) {
+      if (!Object.hasOwn(palettes, p) || !Object.hasOwn(flows, d))
+        throw Error("不支持此配色或方向。");
+      palette = p;
+      direction = d;
+      $("palette").value = p;
+      $("direction").value = d;
+      const order = flows[d][1];
+      targets = order.map((i) => palettes[p][1][i]);
+      tints = order.map((i, j) =>
+        p === "classic" ? classicTint[i] : tintAt(targets[j]),
+      );
+      levels = order.map(
+        (i) =>
+          (p === "classic"
+            ? [76, 150, 127, 145, 112, 152, 94, 115, 98]
+            : [90, 109, 122, 133, 148, 129, 118, 109, 96])[i],
+      );
+      neutral = order.indexOf(3);
+      $("colorGrid").replaceChildren(
+        ...targets.map((h) => {
+          const s = document.createElement("span");
+          s.style.background = "hsl(" + h + " 64% 51%)";
+          return s;
+        }),
+      );
+    }
+    for (const [name, items] of [
+      ["palette", palettes],
+      ["direction", flows],
+    ]) {
+      for (const [key, [title]] of Object.entries(items))
+        $(name).add(new Option(title, key));
+      $(name).onchange = () => {
+        const next = $("palette").value,
+          dir = $("direction").value;
+        remember();
+        const old = flows[direction][1];
+        const same = palette === next;
+        setColors(next, dir);
+        if (!slots.length) return;
+        if (same && !slots.some((p) => p.locked)) {
+          const per = slots.length / 9;
+          slots = flows[dir][1].flatMap((k) => {
+            const i = old.indexOf(k);
+            return slots.slice(i * per, (i + 1) * per);
+          });
+          select(-1);
+        } else arrange(true);
+        tell(
+          "已按「" +
+            palettes[next][0] +
+            "」" +
+            flows[dir][0] +
+            "排版。保留已选照片和锁定位置，点图可单独调色。",
+        );
+      };
+    }
+    setColors(palette, direction);
+    const tune = {
+      warmth: "色温",
+      saturation: "饱和度",
+      exposure: "亮度",
+      match: "向本格色调靠拢",
+    };
+    function validTune(p) {
+      return Object.keys(tune).every(
+        (k) =>
+          p[k] === undefined ||
+          (Number.isInteger(p[k]) &&
+            p[k] >= (k === "match" ? 0 : -40) &&
+            p[k] <= (k === "match" ? 100 : 40)),
+      );
+    }
+    function toneUI(p) {
+      for (const k of Object.keys(tune)) {
+        $(k).value = p[k] || 0;
+        $(k + "Value").value = $(k).value;
+      }
+      $("targetChip").style.background =
+        "hsl(" +
+        targets[Math.floor((selected * 9) / slots.length)] +
+        " 64% 51%)";
+    }
+    for (const [key, label] of Object.entries(tune)) {
+      const row = document.createElement("label");
+      row.innerHTML =
+        label +
+        '<output id="' +
+        key +
+        'Value"></output><input type="range" id="' +
+        key +
+        '" min="' +
+        (key === "match" ? 0 : -40) +
+        '" max="' +
+        (key === "match" ? 100 : 40) +
+        '" value="0">';
+      $("eachTone").append(row);
+      $(key).onpointerdown = remember;
+      $(key).onkeydown = (e) => {
+        if (!e.repeat) remember();
+      };
+      $(key).oninput = () => {
+        const p = slots[selected];
+        p[key] = +$(key).value;
+        $(key + "Value").value = p[key];
+        preview();
+      };
+    }
+    $("clearColor").onclick = () => {
+      remember();
+      const p = slots[selected];
+      for (const k of Object.keys(tune)) p[k] = 0;
+      toneUI(p);
+      preview();
+    };
+    $("matchColor").onclick = () => {
+      remember();
+      const p = slots[selected];
+      p.match = 65;
+      toneUI(p);
+      preview();
+    };
+
     let pool = [],
       slots = [],
       selected = -1,
@@ -1360,9 +1828,12 @@
       );
       ctx.restore();
     }
-    function grade(ctx, rect, page) {
+    function grade(ctx, rect, page, p) {
       const s = +$("tone").value / 50;
-      if (!s) return;
+      const { warmth = 0, saturation = 0, exposure = 0, match = 0 } = p;
+      if (!s && !warmth && !saturation && !exposure && !match) return;
+      const temperature = [warmth * 0.72, 0, -warmth * 0.72],
+        local = match / 100;
       const data = ctx.getImageData(...rect),
         d = data.data,
         t = tints[page];
@@ -1374,14 +1845,31 @@
           Math.min(d[i], d[i + 1], d[i + 2]);
         const weight = s * m * (1 - chroma / 340);
         for (let b = 0; b < 3; b++)
-          d[i + b] += weight * (t[b] + 0.045 * (d[i + b] - l));
+          d[i + b] +=
+            weight * (t[b] + 0.045 * (d[i + b] - l)) +
+            m *
+              (temperature[b] +
+                exposure * 0.85 +
+                local * (t[b] * 2.4 - 0.18 * (d[i + b] - l))) +
+            saturation * 0.01 * (d[i + b] - l);
       }
       ctx.putImageData(data, rect[0], rect[1]);
     }
     function analyze(img, file, key) {
       const thumb = canvas(330, 250),
         ctx = thumb.getContext("2d");
-      const p = { file, key, x: 50, y: 50, rotate: 0, locked: false };
+      const p = {
+        file,
+        key,
+        warmth: 0,
+        saturation: 0,
+        exposure: 0,
+        match: 0,
+        x: 50,
+        y: 50,
+        rotate: 0,
+        locked: false,
+      };
       thumb.width = Math.max(
         1,
         Math.round((img.width * 360) / Math.max(img.width, img.height)),
@@ -1457,20 +1945,20 @@
       h = Math.min(h, 360 - h);
       return (
         (h / 70) * (0.35 + 0.65 * p.sat) +
-        (1 - p.sat) * (j === 3 ? 0.04 : 0.55) +
-        Math.abs(p.light - [76, 150, 127, 145, 112, 152, 94, 115, 98][j]) /
-          220 -
+        (1 - p.sat) * (j === neutral ? 0.04 : 0.55) +
+        Math.abs(p.light - levels[j]) / 220 -
         p.score
       );
     }
-    function arrange() {
-      const distinct = uniqueSet(pool),
+    function arrange(current = false) {
+      const distinct = current ? slots.slice() : uniqueSet(pool),
         available = distinct.length;
-      const n =
-        +$("count").value ||
-        (slots.some((p) => p.locked)
-          ? slots.length
-          : [108, 81, 36, 9].find((v) => available >= v));
+      const n = current
+        ? slots.length
+        : +$("count").value ||
+          (slots.some((p) => p.locked)
+            ? slots.length
+            : [108, 81, 36, 9].find((v) => available >= v));
       if (!n || n > available) {
         $("count").value = slots.length || 0;
         throw Error(
@@ -1534,11 +2022,76 @@
       select(-1);
     }
     let lightPreview = false;
+    let social = false;
+    $("homeText").textContent = $("homeText").textContent.trim();
+    function day(node, on) {
+      $(node).classList.toggle("day", on);
+    }
+    $("homeTheme").onclick = () => {
+      const on = !$("homePost").classList.contains("day");
+      day("homePost", on);
+      if (on !== lightPreview) $("theme").click();
+      $("homeTheme").textContent = on ? "深色模式" : "浅色模式";
+    };
+    function updatePost() {
+      $("postName").textContent = $("nickname").value.trim() || "小满";
+      $("postText").textContent = $("captionText").value;
+    }
+    $("nickname").oninput = $("captionText").oninput = updatePost;
+    updatePost();
+    $("faceBtn").onclick = () => $("faceFile").click();
+    $("faceFile").onchange = async (e) => {
+      const f = e.target.files[0];
+      e.target.value = "";
+      if (!f) return;
+      try {
+        const a = await decode(f),
+          s = Math.min(a.width, a.height),
+          c = canvas(160);
+        c.getContext("2d").drawImage(
+          a,
+          (a.width - s) / 2,
+          (a.height - s) / 2,
+          s,
+          s,
+          0,
+          0,
+          160,
+          160,
+        );
+        a.close?.();
+        $("postFace").src = c.toDataURL("image/jpeg", 0.9);
+      } catch {
+        tell("头像无法读取，请使用 JPG 或 PNG。");
+      }
+    };
+    $("resetPost").onclick = () => {
+      $("postFace").src = $("homeFace").src;
+      $("nickname").value = "小满";
+      $("captionText").value = $("homeText").textContent;
+      updatePost();
+    };
+    function switchMode(on) {
+      social = on;
+      $("stage").classList.toggle("social", on);
+      $("profile").hidden = !on;
+      $("viewMode").textContent = on ? "返回调图" : "朋友圈预览";
+      $("viewMode").setAttribute("aria-pressed", on);
+      $("grid").setAttribute(
+        "aria-label",
+        on ? "朋友圈预览，点击返回调图" : "排版预览",
+      );
+      if (on) select(-1);
+      else preview();
+    }
+    $("viewMode").onclick = () => switchMode(!social);
     $("theme").onclick = () => {
       lightPreview = !lightPreview;
+      day("studioPost", lightPreview);
       $("theme").textContent = lightPreview ? "切换深色预览" : "切换浅色预览";
       preview();
     };
+
     $("spacing").onchange = () => preview();
     function gridMetrics() {
       const s = Math.round($("grid").width / 3.12);
@@ -1573,8 +2126,8 @@
         r[0] += (j % 3) * pitch;
         r[1] += Math.floor(j / 3) * pitch;
         draw(ctx, p.thumb, p, r);
-        grade(ctx, r, j);
-        if (mark && (p.locked || i === selected)) {
+        grade(ctx, r, j, p);
+        if (!social && mark && (p.locked || i === selected)) {
           ctx.strokeStyle = i === selected ? "#ffdd89" : "#ffffff";
           ctx.lineWidth = 5;
           ctx.strokeRect(...r);
@@ -1586,7 +2139,7 @@
         const qc = q.getContext("2d"),
           r = [0, 0, q.width, q.height];
         draw(qc, slots[selected].thumb, slots[selected], r);
-        grade(qc, r, Math.floor(selected / boxes.length));
+        grade(qc, r, Math.floor(selected / boxes.length), slots[selected]);
       }
       $("strength").value = $("tone").value + "%";
       $("mode").textContent =
@@ -1599,6 +2152,7 @@
       $("editor").hidden = i < 0;
       if (i >= 0) {
         const p = slots[i];
+        toneUI(p);
         $("replace").disabled = example;
         $("change").disabled = pool.length === slots.length;
         $("name").textContent = String(i + 1).padStart(3, "0") + " · " + p.key;
@@ -1634,6 +2188,10 @@
     }
     $("grid").onclick = (e) => {
       if (!slots.length || busy) return;
+      if (social) {
+        switchMode(false);
+        return;
+      }
       const r = e.target.getBoundingClientRect(),
         { s, pitch } = gridMetrics();
       const x = ((e.clientX - r.left) * e.target.width) / r.width,
@@ -1874,7 +2432,7 @@
           img = p.file ? await decode(p.file) : p.thumb;
         try {
           draw(ctx, img, p, boxes[i]);
-          grade(ctx, boxes[i], j);
+          grade(ctx, boxes[i], j, p);
         } finally {
           img.close?.();
         }
@@ -2085,6 +2643,9 @@
           set.push(analyze(a, null, "样片 " + (set.length + 1)));
         }
       }
+      $("homeFace").src = set[18].thumb.toDataURL("image/jpeg", 0.95);
+      if (!$("postFace").getAttribute("src"))
+        $("postFace").src = $("homeFace").src;
       if (!$("mosaic").children.length)
         for (let j = 0; j < 9; j++) {
           const b = document.createElement("button"),
@@ -2103,11 +2664,13 @@
         }
       if (!example) return;
       pool = set;
+      setColors("classic", "down");
       $("spacing").value = "film";
       slots = pool.slice();
       $("count").value = "0";
       $("tone").value = 40;
       lastEdit = null;
+      $("undo").disabled = true;
       select(-1);
       tell("正在预览 108 张 AI 样片。选择照片或把文件拖到这里即可自动排版。");
     }
@@ -2201,7 +2764,7 @@
           src +
           "制作 " +
           y +
-          " 年色彩九宫格。先检查连接和权限，全程只在本机处理，不向模型发送照片、路径、清单或预览。自动去重、校平、按冷暖排版，优先选 108 张，使用朋友圈宽间距。把总览和 9 张高清图保存到本机。不能本地执行时，请逐步指导我使用离线选片台。";
+          " 年色彩九宫格。先检查连接和权限，全程只在本机处理，不向模型发送照片、路径、清单或预览。自动去重、校平、按冷暖排版，优先选 108 张，使用朋友圈宽间距，默认从上到下由蓝绿渐变至橙红。把总览和 9 张高清图保存到本机。不能本地执行时，请逐步指导我使用离线选片台。";
       const tasks = [
         "",
         "只检查" +
@@ -2268,15 +2831,33 @@
       const data = {
         format: $("format").value.toLowerCase(),
         tone: +$("tone").value,
+        palette,
+        direction,
         spacing: $("spacing").value,
         size: +$("size").value,
-        slots: slots.map(({ key, x, y, rotate, locked }) => ({
-          key,
-          x,
-          y,
-          rotate,
-          locked,
-        })),
+        slots: slots.map(
+          ({
+            key,
+            x,
+            y,
+            rotate,
+            locked,
+            warmth,
+            saturation,
+            exposure,
+            match,
+          }) => ({
+            warmth,
+            saturation,
+            exposure,
+            match,
+            key,
+            x,
+            y,
+            rotate,
+            locked,
+          }),
+        ),
       };
       download(
         new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
@@ -2298,10 +2879,14 @@
           size,
           tone,
           spacing = "compact",
+          palette: pal = "classic",
+          direction: dir = "down",
           slots: items,
         } = JSON.parse(await f.text());
         const by = new Map(pool.map((p) => [p.key, p]));
         if (
+          !Object.hasOwn(palettes, pal) ||
+          !Object.hasOwn(flows, dir) ||
           !spacingModes.includes(spacing) ||
           by.size !== pool.length ||
           !Array.isArray(items) ||
@@ -2314,7 +2899,19 @@
         )
           throw Error("清单设置无效或存在同名文件。");
         const next = items.map(
-          ({ key, x = 50, y = 50, rotate = 0, locked = false }) => {
+          ({
+            key,
+            x = 50,
+            y = 50,
+            rotate = 0,
+            locked = false,
+            warmth = 0,
+            saturation = 0,
+            exposure = 0,
+            match = 0,
+          }) => {
+            if (!validTune({ warmth, saturation, exposure, match }))
+              throw Error("单图色彩参数超出范围。");
             const p =
               by.get(key) ||
               (!key.includes("/") ? null : by.get(key.split("/").pop()));
@@ -2330,7 +2927,17 @@
               throw Error(
                 "缺少照片或裁切参数无效。请追加缺失原图，并确认文件名和目录结构与上次相同。",
               );
-            return { p, x, y, rotate, locked: locked === true };
+            return {
+              p,
+              x,
+              y,
+              rotate,
+              warmth,
+              saturation,
+              exposure,
+              match,
+              locked: locked === true,
+            };
           },
         );
         if (new Set(next.map((a) => a.p)).size !== items.length)
@@ -2338,6 +2945,9 @@
         pool.forEach((p) => (p.locked = false));
         slots = next.map(({ p, ...a }) => Object.assign(p, a));
         $("format").value = format.toUpperCase();
+        lastEdit = null;
+        $("undo").disabled = true;
+        setColors(pal, dir);
         $("spacing").value = spacing;
         $("tone").value = tone;
         $("size").value = size;
