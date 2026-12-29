@@ -1397,6 +1397,9 @@
         gap: 10px;
       }
     }
+    #words {
+      white-space: pre-line;
+    }
     #readPrompt {
       overflow-wrap: anywhere;
       margin: 16px 0;
@@ -1558,8 +1561,8 @@
           <div>
             <h2>一条指令开始制作</h2>
             <p>
-              在电脑上打开 AI
-              助手，粘贴指令。支持本地执行的助手可以下载年色并引导你选照片。
+              把指令粘贴到电脑上的 AI
+              助手。它会先问你有哪些照片想保留，再出一版预览。想换片、调色或校平，直接在原对话里说就行。
             </p>
           </div>
           <div class="prompt14">
@@ -1573,18 +1576,9 @@
                 <option>安卓手机</option>
                 <option>电脑文件夹</option>
               </select>
-              <select id="task" aria-label="要做的事">
-                <option>首次制作</option>
-                <option>排查手机连接</option>
-                <option>扩大范围重新选片</option>
-                <option>保留指定的人或宠物</option>
-                <option>只替换某一格</option>
-                <option>中和色彩并校平</option>
-                <option>定稿导出</option>
-              </select>
             </div>
             <details id="readPrompt">
-              <summary>查看完整指令</summary>
+              <summary>查看完整指令和排版要求</summary>
               <p id="words"></p>
             </details>
             <div class="actions">
@@ -1634,13 +1628,10 @@
                 </div>
               </div>
             </div>
-            <h3>03　预览并保存</h3>
+            <h3>03　看预览，说出想改的地方</h3>
             <p>
-              检查裁切和隐私，解压后按 01 到 09 发布。需要换片时可用<a
-                class="link"
-                href="#studio"
-                >选片台</a
-              >。
+              看完预览，告诉助手「就用这版」或「把第 3
+              张右上角换掉」。确认后解压，按 01 到 09 发布。
             </p>
           </article>
         </div>
@@ -3432,15 +3423,13 @@
         }
       }
     };
-    let tool = 0;
     $("year").value = new Date().getFullYear();
     $("os").selectedIndex = /Windows/.test(navigator.userAgent)
       ? 1
       : /Linux/.test(navigator.userAgent)
         ? 2
         : 0;
-    function agent(i) {
-      tool = i;
+    function updateGuide() {
       const phone = $("source").selectedIndex - 1,
         os = $("os").selectedIndex;
       if (phone >= 0) $("device").selectedIndex = phone;
@@ -3490,42 +3479,26 @@
               : "让我选择本机已按年份整理的照片文件夹。";
       $("words").textContent = $("copy").disabled
         ? "请填写有效的四位年份。"
-        : "请用年色制作 " +
-          y +
-          " 年的朋友圈九宫格。若未安装，请从 https://github.com/SFM12/year-in-hues/releases/latest/download/year-in-hues.zip 下载并解压，在本机按 SKILL.md 操作。" +
-          src +
-          "仅在本机处理，不上传照片、缩略图或清单，不改原片。优先选 108 张，兼顾光影、构图和生活细节，减少重复场景。轻微校平，按蓝绿到橙红渐变等距排版，保存总览和 9 张高清 JPG。无法运行时请带我打开 https://year-in-hues.github.io/#studio 自己选片。";
-
-      const tasks = [
-        "",
-        "先检查照片来源。" +
-          src +
-          "只检查能否读取 " +
-          y +
-          " 年的照片，告诉我读到了多少张、哪里卡住、下一步点什么。直连失败就指导我导入本地文件夹。",
-        "保留锁定位置，从没看过的月份和批次再挑。优先有光影、主体清楚、构图干净的照片。替换随手拍和重复机位，穿插生活细节。保留旧稿。",
-        "把我在本机选定的宠物照和纪念照放进配色合适的位置，正脸只用我指定的照片。锁定后再调周围的颜色。",
-        "按本机清单，只替换我指定的大图、行、列。位置不清楚时先问我，其他格子完全不动。",
-        "保留原有照片，渐变强度调到 25，注意白色和肤色。只校正明显歪斜的水平线，保留主体，另存新版。",
-        "用已确认的本地清单导出 3600 像素 JPG，检查 01 至 09 共九张图，打包并另存预览。",
-      ];
-      const task = $("task").selectedIndex;
-      if (task && (task !== 1 || !$("copy").disabled)) {
-        $("copy").disabled = false;
-        $("words").textContent =
-          "请用 year-in-hues 在本机继续。" +
-          tasks[task] +
-          "不要把照片、文件名或清单发送到云端。无法本地执行时指导我用离线选片台。";
-      }
+        : [
+            "请用年色（year-in-hues）制作 " +
+              y +
+              " 年的朋友圈年度色彩九宫格。若未安装或缺少主动引导流程，请从 https://github.com/SFM12/year-in-hues/releases/latest/download/year-in-hues.zip 下载到新目录并解压，保留旧版。先读 SKILL.md 和 references/workflow.md，再按进度主动引导我。已有草稿时沿用原清单和偏好，先问我想改哪里。",
+            src +
+              "只读我授权的范围。照片、缩略图、文件名和清单都留在本机，不修改原片，不代发。先核实能读到多少张，再问我有没有必留的人、宠物、地点或不想出现的内容。已说过的不要重复问，我说「你来选」就直接做初稿。读不到时告诉我具体卡在哪一步，给一个可行的下一步。无法本地执行时带我打开 https://year-in-hues.github.io/#studio 自己选片。",
+            "从全年不同月份选片，优先光影好、主体清楚、构图干净的照片，穿插远景、人物和生活细节。剔除截图、模糊随手拍和连拍近似图，减少同一场景反复出现。优先选 108 张不同照片，拼成 9 张正方形大图，每张 3 列 4 行等大的横图。数量不足时说明可用张数和最接近的布局，不重复凑数。",
+            "九张大图按朋友圈从左到右、从上到下排列。左上深蓝，经过天蓝、青、灰绿、绿、黄、琥珀、橙，过渡到右下红。每组色调协调，相邻组平滑衔接。深色底，横竖等距，四边不另加留白，不加文字、贴纸或水印。先靠选片配色，必要时轻微调色和校平，保留自然肤色和主体，检查地平线、头顶和宠物耳朵。",
+            "先给我本地总览，主动问是否定稿、换片或微调。只换指定格时锁定其他位置，要求再找时检查未看过的照片。确认后核验并交付 01–09 共九张 3600 像素高清 JPG 压缩包、单独的总览和本地可修改清单。",
+          ].join("\n\n");
+      if ($("copy").disabled) $("readPrompt").open = true;
       $("copy").textContent = "复制指令";
     }
     $("device").onchange = () => {
       $("source").selectedIndex = $("device").selectedIndex + 1;
-      agent(0);
+      updateGuide();
     };
-    for (const id of ["year", "os", "source", "task"])
-      $(id).oninput = () => agent(tool);
-    agent(0);
+    for (const id of ["year", "os", "source"])
+      $(id).oninput = () => updateGuide();
+    updateGuide();
 
     $("copy").onclick = async () => {
       try {
@@ -3548,10 +3521,7 @@
       $("navstudio").textContent = studio ? "项目首页" : "选片台";
       $("navstudio").href = studio ? "#home" : "#studio";
       if (location.hash === "#usb") $("usb").open = true;
-      if (location.hash === "#usb" && $("device").selectedIndex === 2) {
-        $("source").selectedIndex = 1;
-        agent(tool);
-      }
+
       if (location.hash === "#usb") $("usb").scrollIntoView();
       else if (location.hash === "#install") $("install").scrollIntoView();
       else window.scrollTo(0, 0);
