@@ -1025,6 +1025,416 @@
     #studio #profile textarea {
       display: block;
     }
+    #install {
+      display: block;
+      padding: 58px 0 40px;
+    }
+    .start14 {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: 5%;
+      align-items: center;
+    }
+    .start14 > div > p {
+      max-width: 385px;
+    }
+    #install .prompt14 {
+      padding: 22px 24px;
+      background: #eff0ed;
+      border-radius: 18px;
+    }
+    #install .prompt14 p {
+      max-width: none;
+      color: #353936;
+      font-size: 14px;
+      line-height: 1.75;
+      user-select: all;
+    }
+    .fields14,
+    .downloads14 section,
+    .libHead,
+    .libTools,
+    .libBottom {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .fields14 select,
+    .fields14 input#year,
+    .fields14 label {
+      font: 14px system-ui;
+    }
+    .fields14 select,
+    #year {
+      background-color: white;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+    .fields14 #year {
+      width: 82px;
+    }
+    .prompt14 .link {
+      font-size: 14px;
+      margin-left: 6px;
+    }
+    .art14 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin: 42px 0 34px;
+    }
+    .art14 article {
+      min-width: 0;
+    }
+    .window14 {
+      position: relative;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px #191a1c0a;
+      color: #374051;
+      height: 174px;
+      font-size: 14px;
+    }
+    .window14 b {
+      display: block;
+      background: #f1f1f2;
+      line-height: 35px;
+      font-size: 12px;
+      text-align: center;
+      border-bottom: 1px solid #e5e6e6;
+    }
+    .window14 b:before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: 14px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff6058;
+      box-shadow:
+        15px 0 #ffbf40,
+        30px 0 #30c84a;
+    }
+    .chat14 {
+      background: #e8f2ff;
+      color: #195da7;
+      border-radius: 12px 12px 2px 12px;
+      width: max-content;
+      padding: 7px 11px;
+      margin: 18px 16px 0 auto;
+      font-size: 13px;
+    }
+    .composer14 {
+      border: 1px solid #b6c5de;
+      border-radius: 9px;
+      margin: 18px 16px 0;
+      padding: 9px 12px;
+      color: #616975;
+      line-height: 26px;
+    }
+    .composer14 i {
+      float: right;
+      border-radius: 50%;
+      font: 20px/25px system-ui;
+      text-align: center;
+      color: white;
+      width: 25px;
+      background: #2879e6;
+    }
+    .finder14,
+    .results14 {
+      display: flex;
+      align-items: center;
+      height: 138px;
+      gap: 8%;
+    }
+    .finder14 {
+      gap: 0;
+    }
+    .finder14 span {
+      background: #f6f7f9;
+      padding: 16px 0;
+      width: 27%;
+      text-align: center;
+      font-size: 12px;
+      line-height: 34px;
+    }
+    #miniPhotos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      width: 68%;
+      gap: 4px;
+      margin: auto;
+    }
+    #miniPhotos img {
+      display: block;
+      border-radius: 4px;
+      object-fit: cover;
+      width: 100%;
+      height: 45px;
+    }
+    .results14 {
+      justify-content: center;
+      font-size: 13px;
+      line-height: 2.2;
+    }
+    .results14 canvas {
+      width: 104px;
+      border-radius: 4px;
+    }
+    .art14 h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 18px 0 0;
+    }
+    #install .art14 p,
+    #install .links14 p {
+      margin: 6px 0 10px;
+      font-size: 14px;
+    }
+    .links14 {
+      border-top: 1px solid #ddd;
+      padding: 12px 0 18px;
+    }
+    .links14 h3 {
+      margin-bottom: 0;
+    }
+    .downloads14 section {
+      margin: 14px 0;
+      font-size: 14px;
+      gap: 8px;
+    }
+    .downloads14 strong {
+      min-width: 174px;
+      font-weight: 550;
+      color: #505452;
+    }
+    .downloads14 a {
+      padding: 6px 13px;
+      border: 1px solid #dadbd8;
+      border-radius: 9px;
+      background: white;
+    }
+    .downloads14 a:hover {
+      border-color: #555;
+    }
+    #usb {
+      padding: 18px 0;
+      border-top: 1px solid #ddd;
+    }
+    #usb summary {
+      font-weight: 600;
+    }
+    .libHead,
+    .libBottom {
+      justify-content: space-between;
+    }
+    .libHead {
+      margin: 0 0 16px;
+    }
+    .libHead h3,
+    .libHead p {
+      margin: 0 !important;
+    }
+    .libTools {
+      border-top: 1px solid #ddd;
+      padding: 13px 0;
+      font-size: 14px;
+    }
+    .libTools button {
+      padding: 6px 14px;
+      font-size: 14px;
+    }
+    .libTools label {
+      margin-left: auto;
+    }
+    #photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 7px;
+      padding: 8px 0 16px;
+    }
+    .photoCell {
+      position: relative;
+      display: block;
+      aspect-ratio: 1;
+      cursor: pointer;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #eee;
+    }
+    .photoCell img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.53;
+    }
+    .photoCell:has(:checked) img {
+      opacity: 1;
+    }
+    .photoCell input {
+      appearance: none;
+      background: #18191b60;
+      border: 1.7px solid white;
+      box-shadow: 0 1px 3px #0003;
+      border-radius: 50%;
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      margin: 0;
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+    }
+    .photoCell input:checked {
+      background: #1479f6;
+    }
+    .photoCell input:checked:after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .photoCell span {
+      position: absolute;
+      left: 7px;
+      bottom: 6px;
+      border-radius: 5px;
+      font: 12px/19px system-ui;
+      color: white;
+      background: #17181a77;
+      padding: 0 5px;
+    }
+    .libBottom {
+      position: sticky;
+      bottom: 0;
+      background: #fafaf8f7;
+      border-top: 1px solid #ddd;
+      padding: 16px 0;
+      backdrop-filter: blur(12px);
+    }
+    #capacity,
+    #notice {
+      font-size: 14px;
+      color: #575d62;
+    }
+    #notice:empty {
+      display: none;
+    }
+    #studio.browsing .bar {
+      margin-bottom: 24px;
+    }
+    #studio.browsing #openPlan {
+      display: none;
+    }
+    @media (max-width: 850px) {
+      .start14,
+      .art14 {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .art14 {
+        margin: 28px 0;
+      }
+      .downloads14 strong {
+        min-width: 100%;
+      }
+      #install .prompt14 {
+        padding: 15px;
+      }
+      #install {
+        padding: 24px 0;
+      }
+      .fields14 {
+        gap: 6px;
+      }
+      .fields14 select {
+        flex: auto;
+      }
+      .libTools {
+        gap: 6px;
+      }
+      .libTools button,
+      .libTools label {
+        font-size: 12px;
+        padding: 6px;
+      }
+      .libBottom {
+        padding: 10px 0;
+      }
+      .libBottom .actions {
+        width: 100%;
+      }
+      #makeGrid {
+        flex: auto;
+      }
+      #capacity,
+      #notice {
+        font-size: 12px;
+      }
+      #photos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .libHead button {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      .photoCell span {
+        font-size: 10px;
+      }
+      #studio .bar {
+        gap: 10px;
+      }
+    }
+    #readPrompt {
+      overflow-wrap: anywhere;
+      margin: 16px 0;
+      color: #515657;
+      font-size: 14px;
+    }
+    #studio.browsing #openPlan {
+      display: inline-flex;
+    }
+    #studio.browsing #openPlan[hidden] {
+      display: none !important;
+    }
+    #studio .bar .actions {
+      flex-wrap: wrap;
+    }
+    #studio #notice {
+      overflow-wrap: anywhere;
+    }
+    .libBottom {
+      z-index: 2;
+    }
+    #studio #libTitle {
+      font-size: 20px;
+    }
+    #studio .bar h2 {
+      font-size: 22px;
+    }
+    @media (max-width: 550px) {
+      #studio .bar .actions {
+        width: 100%;
+      }
+      .libHead .note {
+        font-size: 13px;
+      }
+      #studio.browsing .bar .actions:has(#openPlan[hidden]) {
+        display: none;
+      }
+    }
   </style>
   <nav>
     <a href="#home" class="brand"
@@ -1144,33 +1554,168 @@
         </div>
       </dialog>
       <section id="install">
-        <div>
-          <h2>用 Agent 制作</h2>
-          <p>推荐在电脑上操作。下载技能包，按步骤准备照片。</p>
-          <a
-            class="btn primary"
-            href="https://github.com/SFM12/year-in-hues/releases/latest/download/year-in-hues.zip"
-            >下载 Skill 压缩包 ↓</a
-          >
+        <div class="start14">
+          <div>
+            <h2>一条指令开始制作</h2>
+            <p>
+              在电脑上打开 AI
+              助手，粘贴指令。支持本地执行的助手可以下载年色并引导你选照片。
+            </p>
+          </div>
+          <div class="prompt14">
+            <div class="fields14">
+              <label
+                >年份 <input id="year" type="number" min="1900" max="2200"
+              /></label>
+              <select id="source" aria-label="照片来源">
+                <option>自动识别来源</option>
+                <option>iPhone</option>
+                <option>安卓手机</option>
+                <option>电脑文件夹</option>
+              </select>
+              <select id="task" aria-label="要做的事">
+                <option>首次制作</option>
+                <option>排查手机连接</option>
+                <option>扩大范围重新选片</option>
+                <option>保留指定的人或宠物</option>
+                <option>只替换某一格</option>
+                <option>中和色彩并校平</option>
+                <option>定稿导出</option>
+              </select>
+            </div>
+            <details id="readPrompt">
+              <summary>查看完整指令</summary>
+              <p id="words"></p>
+            </details>
+            <div class="actions">
+              <button class="primary" id="copy">复制指令</button
+              ><a
+                class="link"
+                href="https://github.com/SFM12/year-in-hues/releases/latest/download/year-in-hues.zip"
+                >手动下载 Skill</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="art14">
+          <article>
+            <div class="window14">
+              <b>本地任务</b>
+              <div class="chat14">用年色制作年度九宫格</div>
+              <div class="composer14">粘贴指令　⌘ V <i>↑</i></div>
+            </div>
+            <h3>01　粘贴到本地对话</h3>
+            <p>
+              选择可以运行本机命令的模式。Windows 用 Ctrl +
+              V。看到操作请求时，先核对内容再授权。
+            </p>
+          </article>
+          <article>
+            <div class="window14">
+              <b>选择照片来源</b>
+              <div class="finder14">
+                <span>▣　手机<br />▤　相册<br />▧　本机</span>
+                <div id="miniPhotos"></div>
+              </div>
+            </div>
+            <h3>02　连接手机或选文件夹</h3>
+            <p>
+              用 USB
+              数据线接入并解锁，按提示允许访问。已有照片文件夹时，只授权这一份。
+            </p>
+          </article>
+          <article>
+            <div class="window14">
+              <b>下载的项目</b>
+              <div class="results14">
+                <canvas id="miniResult" width="288" height="288"></canvas>
+                <div>
+                  overview.jpg<br /><strong>photos.zip</strong><br />01 → 09
+                </div>
+              </div>
+            </div>
+            <h3>03　预览并保存</h3>
+            <p>
+              检查裁切和隐私，解压后按 01 到 09 发布。需要换片时可用<a
+                class="link"
+                href="#studio"
+                >选片台</a
+              >。
+            </p>
+          </article>
+        </div>
+        <div class="links14">
+          <h3>选择你的 AI 助手</h3>
+          <p>以下为官方下载或安装入口。已有助手可以跳过。</p>
+          <div class="downloads14">
+            <section>
+              <strong>国内用户推荐</strong>
+              <a
+                href="https://www.codebuddy.cn/downloads/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >腾讯 WorkBuddy ↗</a
+              >
+              <a
+                href="https://www.trae.cn/download"
+                target="_blank"
+                rel="noopener noreferrer"
+                >TRAE 国内版 ↗</a
+              >
+              <a
+                href="https://www.doubao.com/download"
+                target="_blank"
+                rel="noopener noreferrer"
+                >豆包工作 ↗</a
+              >
+            </section>
+            <section>
+              <strong>有使用条件的用户推荐</strong
+              ><a
+                href="https://openai.com/codex/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Codex ↗</a
+              >
+            </section>
+            <section>
+              <strong>其他工具</strong>
+              <a
+                href="https://antigravity.google/download/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Google Antigravity ↗</a
+              >
+              <a
+                href="https://code.claude.com/docs/en/quickstart"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Claude Code ↗</a
+              >
+              <a
+                href="https://github.com/deepseek-ai/deepseek-harness#readme"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DeepSeek Harness ↗</a
+              >
+            </section>
+          </div>
           <p class="note">
-            只想自己选照片？<a class="link" href="#studio">直接开始</a
-            >，无需安装。<br />需要断网使用？<a
+            指令可通用，安装方式和本机权限因客户端而异。若助手只能聊天，请用<a
+              href="#studio"
               class="link"
+              >网页选片</a
+            >或<a
               href="https://github.com/SFM12/year-in-hues/releases/latest/download/index.html"
-              >下载离线选片台</a
-            >，双击打开。
+              class="link"
+              >下载离线版</a
+            >。请勿把私人照片发给云端助手。
           </p>
         </div>
-        <div class="steps">
-          <h3>1　选择工具并安装</h3>
-          <div class="tabs">
-            <button>Codex</button><button>WorkBuddy</button
-            ><button>豆包工作</button><button>DeepSeek Harness</button>
-          </div>
-          <p id="how"></p>
-          <h3 id="usb">2　选择照片来源</h3>
+        <details id="usb">
+          <summary>手机连不上，或想自己导入照片？</summary>
           <div class="row">
-            <select id="source" aria-label="照片来源">
+            <select id="device" aria-label="手机类型">
               <option>iPhone</option>
               <option>安卓手机</option>
               <option>电脑文件夹</option></select
@@ -1181,47 +1726,14 @@
             </select>
           </div>
           <ol id="guide"></ol>
-          <details>
-            <summary>电脑找不到手机，或照片打不开？</summary>
-            <p>
-              换一根支持传输的数据线，保持解锁，重新连接后允许访问。iCloud
-              里未下载的原图需要提前保存到手机。HEIC 无法打开时，在电脑上导出
-              JPEG 副本。只使用本机文件夹，避开同步盘。
-            </p>
-          </details>
-          <a id="returnDesk" class="btn" hidden href="#studio"
-            >照片准备好了，返回选片台</a
-          >
-          <h3>3　复制指令到所选工具</h3>
-          <label
-            >拍摄年份　<input id="year" type="number" min="1900" max="2200"
-          /></label>
-          <div class="row">
-            <select id="task" aria-label="要做的事">
-              <option>首次制作</option>
-              <option>排查手机连接</option>
-              <option>扩大范围重新选片</option>
-              <option>保留指定的人或宠物</option>
-              <option>只替换某一格</option>
-              <option>中和色彩并校平</option>
-              <option>定稿导出</option>
-            </select>
-          </div>
-          <div class="prompt">
-            <p id="words"></p>
-            <button id="copy">复制指令</button>
-          </div>
-          <h3>4　检查并保存</h3>
           <p>
-            打开总览，检查人物裁切、重复场景和隐私。需要微调时，在<a
-              href="#studio"
-              class="link"
-              >选片台</a
-            >选择同批照片，导入排版清单。解压成品，按 01 至 09
-            的顺序发到朋友圈。
+            没看到设备时，换一根支持数据传输的线，解锁后重新连接。HEIC
+            打不开时，先在电脑导出 JPEG 副本。
           </p>
-        </div>
+          <a id="returnDesk" class="btn" href="#studio">打开图库选片 →</a>
+        </details>
       </section>
+
       <section class="privacy">
         <h2>照片在本机处理</h2>
         <p>
@@ -1236,12 +1748,47 @@
       <div class="bar">
         <h2>选片台</h2>
         <div class="actions">
-          <button id="openPlan">导入清单</button
+          <button id="editChoices">返回图库</button
+          ><button id="openPlan">导入清单</button
           ><button id="writePlan">保存清单</button>
         </div>
       </div>
       <input type="file" hidden id="planFile" accept=".json" />
-      <div class="desk">
+      <section id="library" aria-label="照片图库">
+        <div class="libHead">
+          <div>
+            <h3 id="libTitle">选择照片</h3>
+            <p class="note">
+              勾选想用的照片，年色会自动按颜色排好。<a class="link" href="#usb"
+                >手机怎么连接？</a
+              >
+            </p>
+          </div>
+          <div class="actions">
+            <button id="addFiles" class="primary">＋ 导入照片</button
+            ><button id="addFolder">导入文件夹</button>
+          </div>
+        </div>
+        <div class="libTools">
+          <button id="selectAll">全选</button
+          ><button id="selectNone">清空勾选</button
+          ><button id="suggest">智能挑选</button
+          ><label><input id="checkedOnly" type="checkbox" />只看已勾选</label>
+        </div>
+        <div id="notice" role="status"></div>
+        <div id="photos"></div>
+        <div class="libBottom">
+          <div>
+            <strong id="checkedCount"></strong>
+            <div id="capacity" aria-live="polite"></div>
+          </div>
+          <div class="actions">
+            <button id="backEdit">返回原排版</button
+            ><button id="makeGrid" class="primary">按颜色排版 →</button>
+          </div>
+        </div>
+      </section>
+      <div id="desk" class="desk">
         <section class="stage" id="stage">
           <div class="caption">
             <button id="viewMode" type="button" aria-pressed="false">
@@ -1369,7 +1916,8 @@
             <p class="note">切换配色或方向只排列已选照片。点图可单独调色。</p>
             <label
               >小图间距　<select id="spacing" aria-label="小图间距">
-                <option value="film">宽间距 · 朋友圈</option>
+                <option value="balanced">横竖等距 · 推荐</option>
+                <option value="film">宽间距 · 旧版</option>
                 <option value="medium">中等间距</option>
                 <option value="compact">紧凑 · 原版</option>
               </select></label
@@ -1443,6 +1991,154 @@
   <script>
     "use strict";
     const $ = (id) => document.getElementById(id);
+    let draft = new Set();
+    let isGallery = false;
+    const enabledPhotos = () => pool.filter((p) => !p.excluded);
+    const isBatch = () => Boolean(window.huesBatch);
+    function toggledGallery(open) {
+      isGallery = open;
+      $("studio").classList.toggle("browsing", open);
+      $("library").hidden = !open;
+      $("desk").hidden = open;
+      $("writePlan").hidden = open;
+      $("openPlan").hidden = example;
+      $("editChoices").hidden = open;
+      $("backEdit").hidden = example || !slots.length;
+    }
+    function gallery(reset = true) {
+      if (isBatch()) return;
+      if (reset) draft = new Set(enabledPhotos());
+      $("checkedOnly").checked = false;
+      $("libTitle").textContent = example
+        ? "试选 108 张样片"
+        : "我的照片 · " + pool.length + " 张";
+      $("addFolder").textContent = example ? "导入文件夹" : "追加文件夹";
+      $("addFiles").textContent = example ? "＋ 导入我的照片" : "＋ 追加照片";
+      $("notice").textContent = example
+        ? "这些是 AI 样片，导入自己的照片后会自动替换。"
+        : "";
+      toggledGallery(true);
+      const frag = document.createDocumentFragment();
+      for (const [i, p] of pool.entries()) {
+        const cell = document.createElement("label"),
+          input = document.createElement("input"),
+          img = new Image();
+        cell.className = "photoCell";
+        input.type = "checkbox";
+        input.checked = draft.has(p);
+        input.disabled = p.locked;
+        input.setAttribute("aria-label", "选择 " + p.key);
+        cell.title = p.locked ? "已锁定，请先在排版里解除锁定" : p.key;
+        img.loading = "lazy";
+        img.alt = "";
+        img.src = p.url ??= p.thumb.toDataURL("image/jpeg", 0.8);
+        const badge = document.createElement("span");
+        badge.textContent = p.locked ? "锁定" : String(i + 1).padStart(2, "0");
+        cell.append(img, input, badge);
+        input.onchange = () => {
+          if (input.checked) draft.add(p);
+          else draft.delete(p);
+          updateCount();
+        };
+        frag.append(cell);
+      }
+      $("photos").replaceChildren(frag);
+      updateCount();
+    }
+    function updateCount() {
+      const n = draft.size,
+        cap = [108, 81, 36, 9].find((k) => k <= n) || 0;
+      $("checkedCount").textContent =
+        "已勾选 " + n + " / " + pool.length + " 张";
+      $("capacity").textContent = cap
+        ? cap === n
+          ? "全部使用，每张拼图放 " + n / 9 + " 张"
+          : "自动选 " +
+            cap +
+            " 张，另 " +
+            (n - cap) +
+            " 张备选。勾选 9、36、81 或 108 张可全部使用。"
+        : "再选 " + (9 - n) + " 张就可以排版";
+      $("makeGrid").disabled = !cap;
+      $("makeGrid").textContent = cap
+        ? "按颜色排 " + cap + " 张 →"
+        : "按颜色排版 →";
+      for (const [i, cell] of Array.from($("photos").children).entries()) {
+        cell.children[1].checked = draft.has(pool[i]);
+        cell.hidden = $("checkedOnly").checked && !draft.has(pool[i]);
+      }
+    }
+    $("checkedOnly").onchange = updateCount;
+    $("selectAll").onclick = () => {
+      draft = new Set(pool);
+      updateCount();
+    };
+    $("selectNone").onclick = () => {
+      draft = new Set(pool.filter((p) => p.locked));
+      $("checkedOnly").checked = false;
+      updateCount();
+    };
+    $("suggest").onclick = () => {
+      const ranked = uniqueSet([...(draft.size ? draft : pool)]);
+      const cap = [108, 81, 36, 9].find((k) => k <= ranked.length);
+      if (!cap) {
+        $("notice").textContent =
+          "去重后不足 9 张，请补充照片，或直接使用手动勾选。";
+        return;
+      }
+      const chosen = ranked.filter((p) => p.locked);
+      const rest = ranked.filter((p) => !p.locked);
+      for (let j = 0; chosen.length < cap; j++) {
+        let best = Infinity,
+          idx = 0;
+        rest.forEach((p, i) => {
+          const v =
+            cost(p, j % 9) +
+            Math.max(0, 30 - Math.min(...chosen.map((q) => distance(p, q)))) *
+              0.04;
+          if (v < best) {
+            best = v;
+            idx = i;
+          }
+        });
+        chosen.push(rest.splice(idx, 1)[0]);
+      }
+      draft = new Set(chosen);
+      $("notice").textContent =
+        "已优先勾选画面清晰、色调合适的 " +
+        cap +
+        " 张。可继续调整，点全选可恢复。";
+      updateCount();
+    };
+    $("addFiles").onclick = () => $("extra").click();
+    $("addFolder").onclick = () => $("directory").click();
+    $("editChoices").onclick = () => {
+      gallery();
+      window.scrollTo(0, 0);
+    };
+    $("backEdit").onclick = () => {
+      toggledGallery(false);
+      window.scrollTo(0, 0);
+    };
+    $("makeGrid").onclick = () =>
+      run(() => {
+        const cap = [108, 81, 36, 9].find((k) => k <= draft.size);
+        if (!cap) return;
+        if (slots.some((p) => p.locked) && cap !== slots.length) {
+          if (!confirm("张数变化会解除位置锁定。要继续吗？")) return;
+          pool.forEach((p) => (p.locked = false));
+        }
+        pool.forEach((p) => (p.excluded = !draft.has(p)));
+        $("count").value = "0";
+        lastEdit = null;
+        $("undo").disabled = true;
+        arrange(false, true);
+        switchMode(false);
+        toggledGallery(false);
+        tell("已按颜色排好 " + slots.length + " 张。点图微调，或直接下载。");
+        window.scrollTo(0, 0);
+      });
+
     let lastEdit = null;
     function remember() {
       lastEdit = {
@@ -1526,7 +2222,7 @@
     $("count").onchange = () => $("sort").click();
     $("auto").onclick = () =>
       run(() => {
-        if (!slots.length && uniqueSet(pool).length < 9)
+        if (!slots.length && uniqueSet(enabledPhotos()).length < 9)
           return tell("请再追加一些不同的照片，至少需要 9 张。");
         remember();
         $("tone").value = 40;
@@ -1541,7 +2237,7 @@
     $("change").onclick = () => {
       const p = slots[selected];
       if (!p || p.locked) return tell("请先解除锁定。");
-      const spare = pool.filter(
+      const spare = enabledPhotos().filter(
         (q) => !slots.includes(q) && !slots.some((s) => distance(q, s) < 6),
       );
       if (!spare.length)
@@ -1568,6 +2264,7 @@
             files.map((f) =>
               f.webkitRelativePath.split("/").slice(1).join("/"),
             ),
+            isGallery && !example,
           );
       });
     $("more").onclick = () => $("extra").click();
@@ -1766,20 +2463,22 @@
       return c;
     }
     function tell(s) {
+      if (isGallery) $("notice").textContent = s;
       $("status").textContent = s;
       $("editMsg").textContent = s;
     }
-    const spacingModes = ["film", "medium", "compact"];
+    const spacingModes = ["balanced", "film", "medium", "compact"];
     function geometry(n, size, spacing = $("spacing").value) {
       if (spacing !== "compact") {
         const [cols, rows] = layouts[n],
-          gap = spacing === "film" ? 0.06 : 0.03;
+          gap = spacing === "medium" ? 0.03 : 0.06,
+          inset = n === 108 && spacing !== "balanced";
         // Moments adds the space between square posts. Only encode the inner gutters.
         const w = (1 - (cols - 1) * gap) / cols,
-          h = 1 / rows - (n === 108 ? gap : (gap * (rows - 1)) / rows);
+          h = 1 / rows - (inset ? gap : (gap * (rows - 1)) / rows);
         return Array.from({ length: n / 9 }, (_, i) => {
           const left = (i % cols) * (w + gap),
-            top = Math.floor(i / cols) * (h + gap) + (n === 108 ? gap / 2 : 0);
+            top = Math.floor(i / cols) * (h + gap) + (inset ? gap / 2 : 0);
           const x = Math.round(left * size),
             y = Math.round(top * size);
           return [
@@ -1950,8 +2649,12 @@
         p.score
       );
     }
-    function arrange(current = false) {
-      const distinct = current ? slots.slice() : uniqueSet(pool),
+    function arrange(current = false, manual = false) {
+      const distinct = current
+          ? slots.slice()
+          : manual
+            ? enabledPhotos()
+            : uniqueSet(enabledPhotos()),
         available = distinct.length;
       const n = current
         ? slots.length
@@ -2159,7 +2862,7 @@
         for (const key of ["x", "y", "rotate"]) $(key).value = p[key];
         $("angle").value = p.rotate + "°";
         $("pin").textContent = p.locked ? "解除锁定" : "锁定位置";
-        const spare = pool
+        const spare = enabledPhotos()
           .filter((q) => !slots.includes(q))
           .sort(
             (a, b) =>
@@ -2282,6 +2985,7 @@
       $("progress").max = files.length;
       const next = append && !example ? pool.slice() : [];
       const prior = next.length;
+      let duplicates = 0;
       const names = new Map(next.map((p) => [p.key, p.file]));
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
@@ -2293,12 +2997,13 @@
           const key = keys?.[i] || file.name;
           const prev = names.get(key);
           if (
-            !keys &&
             prev &&
             prev.size === file.size &&
             prev.lastModified === file.lastModified
-          )
+          ) {
+            duplicates++;
             continue;
+          }
           names.set(key, file);
           a = await decode(file);
           next.push(analyze(a, file, keys?.[i] || file.name));
@@ -2307,11 +3012,14 @@
           a?.close?.();
         }
       }
+      if (duplicates && duplicates === files.length)
+        return tell("这些照片已在图库中，勾选和排版都已保留。");
       if (next.length === prior)
         throw Error(
           "没有读到新照片。请先将 HEIC 转成 JPEG，或选择 JPG、PNG、WebP 文件。原排版已保留。",
         );
       const skipped = files.length - next.length + prior;
+      if (prior && isGallery) for (const p of next.slice(prior)) draft.add(p);
       pool = next;
       example = false;
       lastEdit = null;
@@ -2320,6 +3028,18 @@
         slots = [];
         $("count").value = "0";
         select(-1);
+      }
+      if (!isBatch()) {
+        gallery(!prior || !isGallery);
+        $("notice").textContent =
+          "已读取 " +
+          next.length +
+          " 张。" +
+          (skipped
+            ? "跳过 " + skipped + " 个重复或不支持的文件。HEIC 可先转成 JPEG。"
+            : "取消不想使用的照片，再点底部的排版按钮。");
+        window.scrollTo(0, 0);
+        return;
       }
       if (next.length < 9) {
         $("mode").textContent = next.length + " / 9";
@@ -2369,6 +3089,7 @@
           if (existing && distance(existing, p) > 0)
             return tell("已有同名文件，请先重命名照片副本。");
           if (!existing) pool.push(p);
+          else existing.excluded = false;
           remember();
           slots[selected] = existing || p;
           select(selected);
@@ -2653,7 +3374,7 @@
             ctx = a.getContext("2d");
           ctx.fillStyle = "#0b0b0c";
           ctx.fillRect(0, 0, 600, 600);
-          geometry(108, 600, "film").forEach((r, i) => {
+          geometry(108, 600, "balanced").forEach((r, i) => {
             const p = set[j * 12 + i];
             draw(ctx, p.thumb, p, r);
           });
@@ -2662,17 +3383,35 @@
           b.onclick = () => enlarge(j);
           $("mosaic").append(b);
         }
+      if (!$("miniPhotos").children.length) {
+        for (const i of [1, 12, 29, 31, 39, 55, 63, 85]) {
+          const img = new Image();
+          img.src = set[i].thumb.toDataURL("image/jpeg", 0.82);
+          img.alt = "";
+          $("miniPhotos").append(img);
+        }
+        const ctx = $("miniResult").getContext("2d");
+        for (const [i, b] of Array.from($("mosaic").children).entries())
+          ctx.drawImage(
+            b.firstChild,
+            (i % 3) * 97,
+            Math.floor(i / 3) * 97,
+            94,
+            94,
+          );
+      }
       if (!example) return;
       pool = set;
       setColors("classic", "down");
-      $("spacing").value = "film";
+      $("spacing").value = "balanced";
       slots = pool.slice();
       $("count").value = "0";
       $("tone").value = 40;
       lastEdit = null;
       $("undo").disabled = true;
       select(-1);
-      tell("正在预览 108 张 AI 样片。选择照片或把文件拖到这里即可自动排版。");
+      tell("正在预览 108 张 AI 样片。");
+      gallery();
     }
     ready.then(samples).catch(() => tell("样片加载失败，请选择自己的照片。"));
     $("demo").onclick = () =>
@@ -2683,6 +3422,7 @@
         samples();
       });
     $("try").onclick = (e) => {
+      if (example) gallery();
       if (!example) {
         e.preventDefault();
         if (confirm("切换样片将清空当前编辑，继续吗？")) {
@@ -2701,29 +3441,20 @@
         : 0;
     function agent(i) {
       tool = i;
-      document.querySelectorAll(".tabs button").forEach((b, k) => {
-        b.classList.toggle("active", i === k);
-        b.setAttribute("aria-pressed", i === k);
-        b.onclick = () => agent(k);
-      });
-      $("how").textContent = [
-        "解压后，直接用 Codex 打开 year-in-hues 文件夹，在本地对话中让它按 SKILL.md 操作。长期使用可放入用户主目录的 .agents/skills/ 后重启。",
-        "打开「技能」→「添加技能」→「上传技能」，导入下载的 ZIP。启用后打开本地任务。",
-        "打开豆包电脑版的「工作」或「工作任务」，解压技能包。若支持本地文件夹，选择技能包所在目录，按下方指令读取 SKILL.md。仅有云端对话时，用豆包指导操作，照片只在离线选片台打开。",
-        "解压后，把 year-in-hues 文件夹放进用户主目录下的 .dsh/skills/，没有就新建。重启 DeepSeek Harness。",
-      ][i];
-      const phone = $("source").selectedIndex,
+      const phone = $("source").selectedIndex - 1,
         os = $("os").selectedIndex;
-      $("os").hidden = phone === 2;
+      if (phone >= 0) $("device").selectedIndex = phone;
+      const dev = $("device").selectedIndex;
+      $("os").hidden = dev === 2;
       const steps =
-        phone === 2
+        dev === 2
           ? [
               "把同一年的照片复制到本机独立文件夹，至少 9 张，建议 120 至 300 张。",
-              "只授权这个文件夹，或直接在选片台点「选文件夹」。",
+              "只授权这个文件夹，或直接在选片台点「导入文件夹」。",
             ]
           : [
               "用 USB 数据线连接电脑，解锁手机并保持连接。",
-              ...(phone === 0
+              ...(dev === 0
                 ? [
                     "在 iPhone 上点「信任」，按提示输入手机密码。",
                     [
@@ -2750,26 +3481,26 @@
       const y = $("year").value;
       $("copy").disabled = !/^\d{4}$/.test(y) || !$("year").checkValidity();
       const src =
-        phone === 1
-          ? "安卓手机（仅在我明确启用并授权 ADB 后直连，否则用导入目录）"
-          : phone === 0 && os === 0
-            ? "USB 连接的 iPhone"
-            : "我按年份导入的本地文件夹";
+        phone < 0
+          ? "优先检查 USB 连接的 iPhone 或安卓手机，未连接时让我选择本机照片文件夹。"
+          : phone === 1
+            ? "从安卓手机读取，只有我明确授权时才用 ADB，否则指导我通过 USB 导入。"
+            : phone === 0
+              ? "从 USB 连接的 iPhone 读取。"
+              : "让我选择本机已按年份整理的照片文件夹。";
       $("words").textContent = $("copy").disabled
         ? "请填写有效的四位年份。"
-        : (i === 2 || i === 0
-            ? "请按本地 year-in-hues 文件夹里的 SKILL.md 操作。"
-            : "请使用 " + (i === 0 ? "$" : "") + "year-in-hues 技能。") +
-          "从" +
-          src +
-          "制作 " +
+        : "请用年色制作 " +
           y +
-          " 年色彩九宫格。先检查连接和权限，全程只在本机处理，不向模型发送照片、路径、清单或预览。自动去重、校平、按冷暖排版，优先选 108 张，使用朋友圈宽间距，默认从上到下由蓝绿渐变至橙红。把总览和 9 张高清图保存到本机。不能本地执行时，请逐步指导我使用离线选片台。";
+          " 年的朋友圈九宫格。若未安装，请从 https://github.com/SFM12/year-in-hues/releases/latest/download/year-in-hues.zip 下载并解压，在本机按 SKILL.md 操作。" +
+          src +
+          "仅在本机处理，不上传照片、缩略图或清单，不改原片。优先选 108 张，兼顾光影、构图和生活细节，减少重复场景。轻微校平，按蓝绿到橙红渐变等距排版，保存总览和 9 张高清 JPG。无法运行时请带我打开 https://year-in-hues.github.io/#studio 自己选片。";
+
       const tasks = [
         "",
-        "只检查" +
+        "先检查照片来源。" +
           src +
-          "能否读取 " +
+          "只检查能否读取 " +
           y +
           " 年的照片，告诉我读到了多少张、哪里卡住、下一步点什么。直连失败就指导我导入本地文件夹。",
         "保留锁定位置，从没看过的月份和批次再挑。优先有光影、主体清楚、构图干净的照片。替换随手拍和重复机位，穿插生活细节。保留旧稿。",
@@ -2788,6 +3519,10 @@
       }
       $("copy").textContent = "复制指令";
     }
+    $("device").onchange = () => {
+      $("source").selectedIndex = $("device").selectedIndex + 1;
+      agent(0);
+    };
     for (const id of ["year", "os", "source", "task"])
       $(id).oninput = () => agent(tool);
     agent(0);
@@ -2797,6 +3532,7 @@
         await navigator.clipboard.writeText($("words").textContent);
         $("copy").textContent = "已复制";
       } catch {
+        $("readPrompt").open = true;
         const r = document.createRange();
         r.selectNodeContents($("words"));
         getSelection().removeAllRanges();
@@ -2806,13 +3542,14 @@
     };
     function route() {
       const studio = location.hash === "#studio";
-      $("returnDesk").hidden = location.hash !== "#usb";
+      $("returnDesk").hidden = false;
       $("studio").hidden = !studio;
       $("home").hidden = studio;
       $("navstudio").textContent = studio ? "项目首页" : "选片台";
       $("navstudio").href = studio ? "#home" : "#studio";
-      if (location.hash === "#usb" && $("source").selectedIndex === 2) {
-        $("source").selectedIndex = 0;
+      if (location.hash === "#usb") $("usb").open = true;
+      if (location.hash === "#usb" && $("device").selectedIndex === 2) {
+        $("source").selectedIndex = 1;
         agent(tool);
       }
       if (location.hash === "#usb") $("usb").scrollIntoView();
@@ -2834,6 +3571,7 @@
         palette,
         direction,
         spacing: $("spacing").value,
+        excluded: pool.filter((p) => p.excluded).map((p) => p.key),
         size: +$("size").value,
         slots: slots.map(
           ({
@@ -2879,6 +3617,7 @@
           size,
           tone,
           spacing = "compact",
+          excluded = [],
           palette: pal = "classic",
           direction: dir = "down",
           slots: items,
@@ -2887,6 +3626,8 @@
         if (
           !Object.hasOwn(palettes, pal) ||
           !Object.hasOwn(flows, dir) ||
+          !Array.isArray(excluded) ||
+          !excluded.every((k) => typeof k === "string") ||
           !spacingModes.includes(spacing) ||
           by.size !== pool.length ||
           !Array.isArray(items) ||
@@ -2942,7 +3683,13 @@
         );
         if (new Set(next.map((a) => a.p)).size !== items.length)
           throw Error("清单存在重复项。");
-        pool.forEach((p) => (p.locked = false));
+        const omit = new Set(excluded);
+        pool.forEach((p) => {
+          p.locked = false;
+          p.excluded = omit.has(p.key);
+        });
+        next.forEach(({ p }) => (p.excluded = false));
+        toggledGallery(false);
         slots = next.map(({ p, ...a }) => Object.assign(p, a));
         $("format").value = format.toUpperCase();
         lastEdit = null;
