@@ -440,7 +440,6 @@
       .navlinks {
         gap: 13px;
       }
-      .navlinks .gh,
       .brand span {
         display: none;
       }
@@ -1692,6 +1691,74 @@
         font-size: 13px;
       }
     }
+
+    .navlinks .gh,
+    #thanks a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 550;
+      white-space: nowrap;
+    }
+    .navlinks .gh {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid #e1dfd7;
+      background: #fff;
+    }
+    .navlinks .gh:hover {
+      text-decoration: none;
+      background: #fff9e9;
+      border-color: #e9ca86;
+    }
+    #thanks {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px 8px;
+      color: #555;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    #thanks a {
+      color: #202122;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    @media (max-width: 850px) {
+      .gh span {
+        display: none;
+      }
+      .navlinks .gh {
+        padding: 5px 9px;
+        gap: 4px;
+      }
+    }
+    @media (max-width: 385px) {
+      .navlinks {
+        gap: 8px;
+      }
+      .navlinks a,
+      .navlinks .btn {
+        font-size: 13px;
+      }
+      .navlinks .gh {
+        border: none;
+        background: transparent;
+        padding: 5px 0;
+      }
+      .brand {
+        font-size: 18px;
+      }
+    }
+    @media (max-width: 335px) {
+      .navlinks {
+        gap: 6px;
+      }
+      .navlinks .btn {
+        padding: 5px;
+      }
+    }
   </style>
   <nav>
     <a href="#home" class="brand"
@@ -1700,7 +1767,27 @@
     >
     <div class="navlinks">
       <a href="#install">使用指南</a
-      ><a class="gh" href="https://github.com/SFM12/year-in-hues">GitHub</a
+      ><a
+        class="gh"
+        href="https://github.com/SFM12/year-in-hues"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="去 GitHub 给年色点 Star（新窗口）"
+        title="在 GitHub 打开项目，点击 Star 支持年色"
+        ><svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+          stroke="#946213"
+          fill="#ffce61"
+        >
+          <path
+            d="m12 2 3.1 6.5 7.1 1-5.2 5.1 1.3 7.1-6.3-3.4-6.3 3.4L7 14.6 1.8 9.5l7.1-1Z"
+          /></svg
+        ><span>GitHub</span> Star</a
       ><a class="btn" id="navstudio" href="#studio">选片台</a>
     </div>
   </nav>
@@ -2235,6 +2322,27 @@
               <button id="save" class="primary">下载 9 张图</button
               ><button id="overview">保存预览图</button>
             </div>
+            <div id="thanks" hidden>
+              喜欢年色的话，<a
+                href="https://github.com/SFM12/year-in-hues"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke="#946213"
+                  fill="#ffce61"
+                >
+                  <path
+                    d="m12 2 3.1 6.5 7.1 1-5.2 5.1 1.3 7.1-6.3-3.4-6.3 3.4L7 14.6 1.8 9.5l7.1-1Z"
+                  /></svg
+                >去 GitHub 点个 Star ↗</a
+              >
+            </div>
             <p class="note">解压 ZIP 后按 01 至 09 顺序发布。关闭前请保存。</p>
             <details>
               <summary>无法下载 ZIP？单张保存</summary>
@@ -2306,7 +2414,7 @@
       }
       preview();
     };
-    $("quickSave").onclick = () => $("save").click();
+    $("quickSave").onclick = savePhotos;
     $("studio").addEventListener(
       "click",
       (e) => {
@@ -3901,6 +4009,7 @@
       lastEdit = null;
       $("undo").disabled = true;
       if (!prior) {
+        $("thanks").hidden = true;
         slots = [];
         $("count").value = "0";
         select(-1);
@@ -4127,13 +4236,18 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       tell("已生成 " + name + "，请查看下载列表。");
     }
-    $("save").onclick = () =>
-      run(async () =>
+    $("save").onclick = savePhotos;
+    function savePhotos(event) {
+      const row = event.currentTarget.parentElement;
+      return run(async () => {
         download(
           await archive($("format").value.toLowerCase(), +$("size").value),
           "year-in-hues.zip",
-        ),
-      );
+        );
+        row.after($("thanks"));
+        $("thanks").hidden = false;
+      });
+    }
     $("overview").onclick = () =>
       run(async () => {
         if (!slots.length) throw Error("请先补充照片并排版。");
