@@ -1492,6 +1492,206 @@
         min-height: 44px;
       }
     }
+    #working {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: #171c245e;
+      z-index: 90;
+      backdrop-filter: blur(5px);
+    }
+    .workCard {
+      background: #fff;
+      color: #191b1c;
+      border-radius: 20px;
+      text-align: center;
+      padding: 28px 24px;
+      display: grid;
+      justify-items: center;
+      gap: 13px;
+      width: min(340px, 88vw);
+      box-shadow: 0 14px 70px #0002;
+    }
+    .workCard strong {
+      font-size: 18px;
+    }
+    .workCard span {
+      font-size: 14px;
+      color: #596067;
+    }
+    .workCard progress {
+      height: 7px;
+      width: 100%;
+      accent-color: #33796a;
+      border: none;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .workCard progress::-webkit-progress-bar {
+      background: #eaece9;
+    }
+    .workCard progress::-webkit-progress-value {
+      background: #357966;
+      transition: width 0.12s;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(3, 14px);
+      gap: 3px;
+      margin-bottom: 4px;
+    }
+    .swatches i {
+      height: 14px;
+      border-radius: 3px;
+      background: #3659aa;
+      animation: wave 1.45s ease-in-out infinite alternate;
+    }
+    .swatches i:nth-child(2) {
+      background: #539be3;
+      animation-delay: 0.1s;
+    }
+    .swatches i:nth-child(3) {
+      background: #60bbc8;
+      animation-delay: 0.2s;
+    }
+    .swatches i:nth-child(4) {
+      background: #2d967c;
+      animation-delay: 0.3s;
+    }
+    .swatches i:nth-child(5) {
+      background: #8bb055;
+      animation-delay: 0.4s;
+    }
+    .swatches i:nth-child(6) {
+      background: #eaca53;
+      animation-delay: 0.5s;
+    }
+    .swatches i:nth-child(7) {
+      background: #e8a245;
+      animation-delay: 0.6s;
+    }
+    .swatches i:nth-child(8) {
+      background: #ea7842;
+      animation-delay: 0.7s;
+    }
+    .swatches i:nth-child(9) {
+      background: #d54b3c;
+      animation-delay: 0.8s;
+    }
+    @keyframes wave {
+      0%,
+      60% {
+        transform: scale(1);
+      }
+      85% {
+        transform: scale(0.76);
+        opacity: 0.55;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    .manualChoice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .manualChoice input {
+      width: 16px;
+      height: 16px;
+      accent-color: #202426;
+    }
+    .quick {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0 20px;
+    }
+    .quick button {
+      flex: 1;
+      padding: 10px 4px;
+      font-size: 15px;
+    }
+    #compare[aria-pressed="true"] {
+      background: #e1eee9;
+      color: #235b4c;
+    }
+    #studio #status {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    #studio .bar {
+      margin-bottom: 14px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .swatches i {
+        animation: none;
+      }
+      .workCard progress::-webkit-progress-value {
+        transition: none;
+      }
+    }
+
+    .resultStatus {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 28px;
+    }
+    #undo:disabled {
+      display: none;
+    }
+    #undo {
+      font-size: 13px;
+      white-space: nowrap;
+      padding: 5px 9px;
+    }
+    #move[aria-pressed="true"] {
+      background: #e1eee9;
+      color: #235b4c;
+    }
+    #candidates {
+      border-radius: 10px;
+      background: #edf3f0;
+      padding: 10px 12px;
+      font-weight: 550;
+      color: #255d4e;
+    }
+    #tray {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-height: 255px;
+      gap: 5px;
+      margin-top: 10px;
+      overscroll-behavior: contain;
+    }
+    #tray button {
+      min-width: 0;
+      overflow: hidden;
+      border: 0;
+      padding: 0;
+    }
+    #tray img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.35;
+      height: auto;
+      object-fit: cover;
+    }
+    @media (max-width: 370px) {
+      .quick {
+        gap: 6px;
+      }
+      .quick button {
+        font-size: 13px;
+      }
+    }
   </style>
   <nav>
     <a href="#home" class="brand"
@@ -1793,7 +1993,7 @@
       <div class="bar">
         <h2>选片台</h2>
         <div class="actions">
-          <button id="editChoices">返回图库</button
+          <button id="editChoices">图库选片</button
           ><button id="openPlan">导入清单</button
           ><button id="writePlan">保存清单</button>
         </div>
@@ -1845,6 +2045,10 @@
             <button id="addFiles" class="primary">＋ 导入照片</button
             ><button id="addFolder">导入文件夹</button>
           </div>
+          <label class="emptyInfo manualChoice"
+            ><input type="checkbox" id="manualFirst" />
+            先在图库里手动勾选</label
+          >
           <small class="emptyInfo">照片仅在本机处理，不会上传</small>
         </div>
         <div class="libTools">
@@ -1861,7 +2065,7 @@
             <div id="capacity" aria-live="polite"></div>
           </div>
           <div class="actions">
-            <button id="backEdit">返回原排版</button
+            <button id="backEdit">保留原排版</button
             ><button id="makeGrid" class="primary">按颜色排版 →</button>
           </div>
         </div>
@@ -1913,11 +2117,14 @@
           </div>
         </section>
         <aside>
-          <h3>1　导入同一年的照片</h3>
-          <div class="row">
-            <button class="upload" id="pick">选照片</button
-            ><button id="folder">选文件夹</button
-            ><button id="more">追加照片</button>
+          <div class="resultStatus">
+            <div id="status" role="status"></div>
+            <button id="undo" disabled>撤销</button>
+          </div>
+          <div class="quick">
+            <button id="move" aria-pressed="false">交换位置</button
+            ><button id="compare" aria-pressed="false">对比原色</button
+            ><button id="quickSave" class="primary">下载 9 张图</button>
           </div>
           <input
             type="file"
@@ -1926,16 +2133,7 @@
             webkitdirectory
             id="directory"
           /><input type="file" accept="image/*" hidden multiple id="extra" />
-          <p class="note">
-            至少 9 张，建议 120 张以上。拖入文件可追加。<a
-              class="link"
-              href="#usb"
-              >手机怎么连接？</a
-            >
-          </p>
-          <progress id="progress" hidden></progress>
           <input id="files" type="file" accept="image/*" multiple hidden />
-          <div id="status" role="status"></div>
           <div id="settings">
             <div id="editor" hidden>
               <div class="row">
@@ -1949,6 +2147,10 @@
                 /><button id="done">完成调整</button>
               </div>
               <div class="note" id="editMsg"></div>
+              <details id="candidates">
+                <summary id="spares">从备选照片中替换</summary>
+                <div id="tray"></div>
+              </details>
               <strong id="name"></strong>
               <canvas
                 id="detail"
@@ -1978,12 +2180,8 @@
                 >校平 <output id="angle"></output
                 ><input type="range" min="-10" max="10" step=".1" id="rotate"
               /></label>
-              <details>
-                <summary id="spares">从候选照片中替换</summary>
-                <div id="tray"></div>
-              </details>
             </div>
-            <h3>2　自动排版，点图微调</h3>
+            <h3>调整配色与排版</h3>
             <div class="paletteBar">
               <div id="colorGrid" aria-label="九格目标色"></div>
               <div>
@@ -1991,7 +2189,10 @@
                 ><select id="direction" aria-label="渐变方向"></select>
               </div>
             </div>
-            <p class="note">切换配色或方向只排列已选照片。点图可单独调色。</p>
+            <p class="note" id="clusterHint" hidden>
+              相近颜色已轻微区分。下调「渐变调色」可减弱效果。
+            </p>
+            <p class="note">切换配色或方向保留已选照片，点图可单独调色。</p>
             <label
               >小图间距　<select id="spacing" aria-label="小图间距">
                 <option value="balanced">横竖等距 · 推荐</option>
@@ -2004,8 +2205,7 @@
               九张大图之间的空隙仅供预览，发布时由朋友圈自动添加。
             </p>
             <div class="row">
-              <button id="auto">一键优化</button
-              ><button id="undo" disabled>撤销</button>
+              <button id="auto">一键优化</button>
             </div>
             <div class="row">
               <select id="count" aria-label="张数">
@@ -2020,7 +2220,7 @@
               >渐变调色 <output id="strength"></output
               ><input id="tone" type="range" min="0" max="100" value="40"
             /></label>
-            <h3>3　保存到本机</h3>
+            <h3>导出设置</h3>
             <div class="row">
               <select id="size" aria-label="边长">
                 <option value="1800">1800 px</option>
@@ -2047,9 +2247,17 @@
                 点「保存清单」下载排版参数。下次先选择同一批原图，再点「导入清单」。清单含文件名，请只保存在本机。
               </p>
             </details>
-            <p class="note">
-              「选照片」会替换整批。要保留当前排版，请用「追加照片」。
-            </p>
+            <details>
+              <summary>追加照片或更换整批</summary>
+              <div class="row">
+                <button id="more">追加照片</button
+                ><button id="pick">更换照片</button
+                ><button id="folder">更换文件夹</button>
+              </div>
+              <p class="note">
+                更换整批会重做排版。只改一张时，点拼图里的照片即可。
+              </p>
+            </details>
           </div>
         </aside>
       </div>
@@ -2065,14 +2273,62 @@
       >
     </footer>
   </main>
+  <div id="working" hidden role="status" aria-live="polite">
+    <div class="workCard">
+      <div class="swatches" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <strong id="activity"></strong>
+      <progress id="progress"></progress>
+      <span id="progressText"></span>
+    </div>
+  </div>
   <script>
     "use strict";
     const $ = (id) => document.getElementById(id);
     let draft = new Set();
+    const reserve = new Set();
     let isGallery = false;
     const enabledPhotos = () => pool.filter((p) => !p.excluded);
     const isBatch = () => Boolean(window.huesBatch);
+
+    function restoreColor() {
+      originalView = false;
+      $("compare").textContent = "对比原色";
+      $("compare").setAttribute("aria-pressed", "false");
+    }
+    $("compare").onclick = () => {
+      if (originalView) restoreColor();
+      else {
+        originalView = true;
+        $("compare").textContent = "返回调色";
+        $("compare").setAttribute("aria-pressed", "true");
+      }
+      preview();
+    };
+    $("quickSave").onclick = () => $("save").click();
+    $("studio").addEventListener(
+      "click",
+      (e) => {
+        if (originalView && !e.target.closest("#compare")) {
+          restoreColor();
+          preview();
+        }
+      },
+      true,
+    );
+    $("studio").addEventListener(
+      "input",
+      () => {
+        if (originalView) {
+          restoreColor();
+          preview();
+        }
+      },
+      true,
+    );
     function toggledGallery(open) {
+      if (swapping) select(-1);
       isGallery = open;
       $("studio").classList.toggle("browsing", open);
       $("library").hidden = !open;
@@ -2084,7 +2340,10 @@
     }
     function gallery(reset = true) {
       if (isBatch()) return;
-      if (reset) draft = new Set(enabledPhotos());
+      if (reset) {
+        draft = new Set(enabledPhotos());
+        reserve.clear();
+      }
       $("checkedOnly").checked = false;
 
       const empty = !pool.length;
@@ -2093,8 +2352,8 @@
         ? "导入你的照片"
         : "我的照片 · " + pool.length + " 张";
       $("libHint").textContent = empty
-        ? "选择或拖入至少 9 张照片，按颜色自动排版。"
-        : "勾选想用的照片，年色会自动按颜色排好。";
+        ? "选满 9 张自动排版，完成后可以换片。"
+        : "调整勾选后，点底部按钮生成新排版。";
       $("addFolder").textContent = empty ? "导入文件夹" : "追加文件夹";
       $("addFiles").textContent = empty ? "＋ 导入我的照片" : "＋ 追加照片";
       $("notice").textContent = "";
@@ -2114,9 +2373,18 @@
         img.alt = "";
         img.src = p.url ??= p.thumb.toDataURL("image/jpeg", 0.8);
         const badge = document.createElement("span");
-        badge.textContent = p.locked ? "锁定" : String(i + 1).padStart(2, "0");
+        badge.textContent = p.locked
+          ? "锁定"
+          : slots.length && slots.length < pool.length
+            ? slots.includes(p)
+              ? "已入选"
+              : p.excluded
+                ? "未选"
+                : "备选"
+            : String(i + 1).padStart(2, "0");
         cell.append(img, input, badge);
         input.onchange = () => {
+          reserve.delete(p);
           if (input.checked) draft.add(p);
           else draft.delete(p);
           updateCount();
@@ -2151,45 +2419,44 @@
     }
     $("checkedOnly").onchange = updateCount;
     $("selectAll").onclick = () => {
+      reserve.clear();
       draft = new Set(pool);
       updateCount();
     };
     $("selectNone").onclick = () => {
+      reserve.clear();
       draft = new Set(pool.filter((p) => p.locked));
       $("checkedOnly").checked = false;
       updateCount();
     };
-    $("suggest").onclick = () => {
-      const ranked = uniqueSet([...(draft.size ? draft : pool)]);
-      const cap = [108, 81, 36, 9].find((k) => k <= ranked.length);
-      if (!cap) {
-        $("notice").textContent =
-          "去重后不足 9 张，请补充照片，或直接使用手动勾选。";
-        return;
-      }
-      const chosen = ranked.filter((p) => p.locked);
-      const rest = ranked.filter((p) => !p.locked);
-      for (let j = 0; chosen.length < cap; j++) {
-        let best = Infinity,
-          idx = 0;
-        rest.forEach((p, i) => {
-          const v =
-            cost(p, j % 9) +
-            Math.max(0, 30 - Math.min(...chosen.map((q) => distance(p, q)))) *
-              0.04;
-          if (v < best) {
-            best = v;
-            idx = i;
-          }
+    $("suggest").onclick = () =>
+      run(async () => {
+        const source = draft.size ? [...draft] : pool;
+        await phase("按颜色挑选照片", 1, 2, "保留锁定位置，优先使用不同画面");
+        const ranked = uniqueSet(source);
+        const cap = [108, 81, 36, 9].find((k) => k <= ranked.length);
+        if (!cap) {
+          $("notice").textContent =
+            "去重后不足 9 张，请补充照片，或直接使用手动勾选。";
+          return;
+        }
+        const chosen = Array(cap).fill(null);
+        // Even when changing layout, keep explicitly pinned photos in the set.
+        let first = 0;
+        slots.forEach((p, i) => {
+          if (p.locked) chosen[slots.length === cap ? i : first++] = p;
         });
-        chosen.push(rest.splice(idx, 1)[0]);
-      }
-      draft = new Set(chosen);
-      $("notice").textContent =
-        "已优先勾选画面清晰、色调合适的 " +
-        cap +
-        " 张。可继续调整，点全选可恢复。";
-      updateCount();
+        fillGroups(chosen, ranked);
+        draft = new Set(chosen);
+        for (const p of source) if (!draft.has(p)) reserve.add(p);
+        $("notice").textContent =
+          "已挑选 " + cap + " 张，其余照片可在排版后换入。";
+        updateCount();
+      });
+    $("manualFirst").onchange = () => {
+      $("libHint").textContent = $("manualFirst").checked
+        ? "导入后勾选照片，再按颜色排版。"
+        : "选满 9 张自动排版，完成后可以换片。";
     };
     $("addFiles").onclick = () => $("extra").click();
     $("addFolder").onclick = () => $("directory").click();
@@ -2201,24 +2468,77 @@
       toggledGallery(false);
       window.scrollTo(0, 0);
     };
-    $("makeGrid").onclick = () =>
-      run(() => {
-        const cap = [108, 81, 36, 9].find((k) => k <= draft.size);
-        if (!cap) return;
-        if (slots.some((p) => p.locked) && cap !== slots.length) {
-          if (!confirm("张数变化会解除位置锁定。要继续吗？")) return;
-          pool.forEach((p) => (p.locked = false));
-        }
-        pool.forEach((p) => (p.excluded = !draft.has(p)));
-        $("count").value = "0";
-        lastEdit = null;
-        $("undo").disabled = true;
+    $("makeGrid").onclick = () => run(() => compose());
+    async function compose(message = "") {
+      const cap = [108, 81, 36, 9].find((k) => k <= draft.size);
+      if (!cap) return;
+      if (slots.some((p) => p.locked) && cap !== slots.length) {
+        if (!confirm("张数变化会解除位置锁定。要继续吗？")) return;
+        pool.forEach((p) => (p.locked = false));
+      }
+      pool.forEach((p) => (p.excluded = !draft.has(p)));
+      $("count").value = "0";
+      lastEdit = null;
+      $("undo").disabled = true;
+      await phase(
+        "分析色彩和相似画面",
+        2,
+        3,
+        draft.size + " 张照片 · 本机处理",
+      );
+      const [, , w, h] = geometry(cap, 3600)[0];
+      for (const p of draft) cropColor(p, w / h);
+      await phase("按色调分组，调整相邻照片", 5, 6, "生成 9 张拼图");
+      try {
         arrange(false, true);
-        switchMode(false);
-        toggledGallery(false);
-        tell("已按颜色排好 " + slots.length + " 张。点图微调，或直接下载。");
-        window.scrollTo(0, 0);
-      });
+      } finally {
+        for (const p of reserve) p.excluded = false;
+        reserve.clear();
+      }
+      if (social) switchMode(false);
+      toggledGallery(false);
+      const extras = enabledPhotos().length - slots.length;
+      tell(
+        "已自动排好 " +
+          slots.length +
+          " 张" +
+          (extras ? "，另有 " + extras + " 张备选" : "") +
+          "。" +
+          message +
+          (extras ? "点图可换片。" : "点图可微调。"),
+      );
+      await phase("排版完成", 1, 1, "已生成 9 张拼图预览");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      revealGrid();
+    }
+    function revealGrid() {
+      if (!isBatch() && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        $("grid").animate?.(
+          [
+            { opacity: 0.45, transform: "translateY(6px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 320, easing: "ease-out" },
+        );
+    }
+    function progress(title, value, max, detail) {
+      if (isBatch()) return;
+      $("working").hidden = false;
+      $("activity").textContent = title;
+      $("progress").max = max;
+      $("progress").value = value;
+      $("progressText").textContent = detail;
+    }
+    async function phase(...args) {
+      if (isBatch()) return;
+      progress(...args);
+      await new Promise((ok) =>
+        setTimeout(
+          ok,
+          matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 80,
+        ),
+      );
+    }
 
     let lastEdit = null;
     function remember() {
@@ -2228,11 +2548,24 @@
         palette,
         direction,
         values: pool.map(
-          ({ x, y, rotate, locked, warmth, saturation, exposure, match }) => ({
+          ({
+            x,
+            y,
+            rotate,
+            locked,
             warmth,
             saturation,
             exposure,
             match,
+            shift,
+            excluded,
+          }) => ({
+            excluded,
+            warmth,
+            saturation,
+            exposure,
+            match,
+            shift,
             x,
             y,
             rotate,
@@ -2302,7 +2635,8 @@
     }
     $("count").onchange = () => $("sort").click();
     $("auto").onclick = () =>
-      run(() => {
+      run(async () => {
+        await phase("正在优化排版", 1, 2, "检查色彩与相似度");
         if (!slots.length && uniqueSet(enabledPhotos()).length < 9)
           return tell("请再追加一些不同的照片，至少需要 9 张。");
         remember();
@@ -2329,8 +2663,9 @@
         Math.max(0, 28 - Math.min(...slots.map((t) => distance(t, q)))) * 0.1;
       remember();
       slots[selected] = spare.sort((a, b) => rank(a) - rank(b))[0];
+      slots[selected].locked = true;
       select(selected);
-      tell("已替换，可撤销或从候选中指定。");
+      tell("已替换并锁定这一格，可撤销或解锁。");
     };
     $("folder").onclick = () => {
       if (replaceBatch()) $("directory").click();
@@ -2473,6 +2808,11 @@
       match: "向本格色调靠拢",
     };
     function validTune(p) {
+      if (
+        p.shift !== undefined &&
+        (!Number.isInteger(p.shift) || Math.abs(p.shift) > 9)
+      )
+        return false;
       return Object.keys(tune).every(
         (k) =>
           p[k] === undefined ||
@@ -2607,12 +2947,16 @@
       );
       ctx.restore();
     }
+    let originalView = false;
     function grade(ctx, rect, page, p) {
       const s = +$("tone").value / 50;
       const { warmth = 0, saturation = 0, exposure = 0, match = 0 } = p;
       if (!s && !warmth && !saturation && !exposure && !match) return;
       const temperature = [warmth * 0.72, 0, -warmth * 0.72],
-        local = match / 100;
+        local = match / 100,
+        angle = ((p.shift || 0) * Math.min(1, s / 0.8) * Math.PI) / 180,
+        spin = Math.sin(angle) / Math.sqrt(3),
+        compression = 1 - Math.cos(angle);
       const data = ctx.getImageData(...rect),
         d = data.data,
         t = tints[page];
@@ -2622,7 +2966,30 @@
         const chroma =
           Math.max(d[i], d[i + 1], d[i + 2]) -
           Math.min(d[i], d[i + 1], d[i + 2]);
-        const weight = s * m * (1 - chroma / 340);
+
+        const r = d[i],
+          g = d[i + 1],
+          b = d[i + 2];
+        // Keep grays neutral and reduce corrections on skin-like warm tones.
+        const protect =
+          p.shift === undefined
+            ? 1
+            : Math.min(1, chroma / 32) *
+              (r > g && g > b && r - b < 155 && g - b < 0.78 * (r - b)
+                ? 0.25
+                : 1);
+        const weight = s * m * (1 - chroma / 340) * protect;
+        if (angle && protect) {
+          const avg = (r + g + b) / 3;
+          const dr = (avg - r) * compression + (b - g) * spin,
+            dg = (avg - g) * compression + (r - b) * spin,
+            db = (avg - b) * compression + (g - r) * spin;
+          const dl = 0.213 * dr + 0.715 * dg + 0.072 * db;
+          const a = protect * Math.min(1, m * 1.6);
+          d[i] += a * (dr - dl);
+          d[i + 1] += a * (dg - dl);
+          d[i + 2] += a * (db - dl);
+        }
         for (let b = 0; b < 3; b++)
           d[i + b] +=
             weight * (t[b] + 0.045 * (d[i + b] - l)) +
@@ -2644,6 +3011,7 @@
         saturation: 0,
         exposure: 0,
         match: 0,
+        shift: 0,
         x: 50,
         y: 50,
         rotate: 0,
@@ -2719,15 +3087,417 @@
       for (let i = 0; i < a.sig.length; i++) v += Math.abs(a.sig[i] - b.sig[i]);
       return v / a.sig.length;
     }
+    // Measure the visible crop, not the parts lost when a portrait becomes a tile.
+    // A soft histogram keeps blue sky and orange light from cancelling to gray.
+    function cropColor(p, ratio) {
+      const key = [ratio, p.x, p.y, p.rotate].join("/");
+      if (p.cropKey === key) return;
+      const w = Math.round(32 * ratio),
+        h = 32;
+      const ctx = canvas(w, h).getContext("2d");
+      draw(ctx, p.thumb, p, [0, 0, w, h]);
+      const d = ctx.getImageData(0, 0, w, h).data,
+        bins = new Float64Array(24);
+      let x = 0,
+        y = 0,
+        l = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i],
+          g = d[i + 1],
+          b = d[i + 2],
+          u = r - (g + b) / 2,
+          v = 0.8660254 * (g - b);
+        const chroma = Math.hypot(u, v),
+          light = (r + 2 * g + b) / 4;
+        x += u;
+        y += v;
+        l += light;
+        if (chroma < 9) continue;
+        const bin = (Math.round((Math.atan2(v, u) * 12) / Math.PI) + 24) % 24;
+        const weight =
+          Math.min(chroma, 100) * Math.min(1, light / 42, (255 - light) / 32);
+        bins[bin] += weight;
+        bins[(bin + 23) % 24] += weight * 0.6;
+        bins[(bin + 1) % 24] += weight * 0.6;
+      }
+      x /= w * h;
+      y /= w * h;
+      const mag = Math.hypot(x, y),
+        peak = Math.max(...bins),
+        angle = (bins.indexOf(peak) * Math.PI) / 12;
+      const boost = Math.min((peak / (w * h)) * 0.48, mag * 0.75 + 5);
+      p.cx = x;
+      p.cy = y;
+      p.light = l / (w * h);
+      p.hist = bins.map((v) => v / (w * h * 2.2));
+      p.hue =
+        ((Math.atan2(y + Math.sin(angle) * boost, x + Math.cos(angle) * boost) *
+          180) /
+          Math.PI +
+          360) %
+        360;
+      p.sat = Math.min(1, (mag + boost * 0.35) / 54);
+      p.cropKey = key;
+    }
+    const hueDistance = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
     function cost(p, j) {
-      let h = Math.abs(p.hue - targets[j]);
-      h = Math.min(h, 360 - h);
+      const delta = hueDistance(p.hue, targets[j]) / 65;
       return (
-        (h / 70) * (0.35 + 0.65 * p.sat) +
-        (1 - p.sat) * (j === neutral ? 0.04 : 0.55) +
-        Math.abs(p.light - levels[j]) / 220 -
+        delta * (0.09 + 0.91 * p.sat) +
+        (1 - p.sat) * (j === neutral ? 0.05 : 0.55) +
+        Math.abs(p.light - levels[j]) / 180 -
         p.score
       );
+    }
+
+    // Minimum-cost matching. Each free tile is a row and each candidate is a
+    // column. This leaves no "last group" to absorb every leftover color.
+    function matchTiles(matrix) {
+      const n = matrix.length;
+      if (!n) return [];
+      const m = matrix[0].length;
+      const u = new Float64Array(n + 1),
+        v = new Float64Array(m + 1),
+        at = new Int32Array(m + 1),
+        via = new Int32Array(m + 1);
+      const used = new Uint8Array(m + 1),
+        best = new Float64Array(m + 1);
+      for (let i = 1; i <= n; i++) {
+        at[0] = i;
+        let j = 0;
+        used.fill(0);
+        best.fill(Infinity);
+        do {
+          used[j] = 1;
+          const a = at[j],
+            row = matrix[a - 1];
+          let step = Infinity,
+            b = 0;
+          for (let k = 1; k <= m; k++)
+            if (!used[k]) {
+              const c = row[k - 1] - u[a] - v[k];
+              if (c < best[k]) {
+                best[k] = c;
+                via[k] = j;
+              }
+              if (best[k] < step) {
+                step = best[k];
+                b = k;
+              }
+            }
+          if (!b) throw Error("请检查选中的照片数量。");
+          for (let k = 0; k <= m; k++) {
+            if (used[k]) {
+              u[at[k]] += step;
+              v[k] -= step;
+            } else best[k] -= step;
+          }
+          j = b;
+        } while (at[j]);
+        do {
+          const k = via[j];
+          at[j] = at[k];
+          j = k;
+        } while (j);
+      }
+      const result = [];
+      for (let k = 1; k <= m; k++) if (at[k]) result[at[k] - 1] = k - 1;
+      return result;
+    }
+
+    // Score complete layouts, including contact across panel boundaries.
+    // Only try a bounded shortlist of alternates per group on large albums.
+    function refineLayout(next, available, scores) {
+      const n = next.length,
+        per = n / 9,
+        [cols, rows] = layouts[n];
+      const panel = (i) => Math.floor(i / per);
+      const tiles = next.slice(),
+        index = new Map(available.map((p, k) => [p, k]));
+      const chosen = new Set(next);
+      const extra = available.filter((p) => !chosen.has(p)),
+        shortlist = new Set();
+      for (const row of scores) {
+        const ranked = extra
+          .slice()
+          .sort((a, b) => row[index.get(a)] - row[index.get(b)]);
+        for (const p of ranked.slice(0, 8)) shortlist.add(p);
+      }
+      tiles.push(...shortlist);
+      const unary = scores.map((row) =>
+        tiles.map((p) => (p.locked ? 0 : row[index.get(p)] * 72)),
+      );
+      const links = next.map(() => new Map()),
+        map = [];
+      next.forEach((p, i) => {
+        const j = panel(i),
+          x = (j % 3) * cols + (i % cols),
+          y = Math.floor(j / 3) * rows + Math.floor((i % per) / cols);
+        map[y * 3 * cols + x] = i;
+      });
+      const connect = (i, j, w) => {
+        if (j === undefined) return;
+        links[i].set(j, w);
+        links[j].set(i, w);
+      };
+      map.forEach((i, k) => {
+        for (const j of [
+          k % (3 * cols) ? map[k - 1] : undefined,
+          map[k - 3 * cols],
+        ])
+          connect(i, j, panel(i) === panel(j) ? 1 : 0.64);
+      });
+      // Secondary hues distinguish a warm subject against blue sky from a
+      // uniformly gray frame, even when both have the same mean RGB.
+      const pair = tiles.map(() => new Float32Array(tiles.length));
+      const repeated = tiles.map(() => new Float32Array(tiles.length));
+      for (let i = 0; i < tiles.length; i++)
+        for (let j = 0; j < i; j++) {
+          const p = tiles[i],
+            q = tiles[j];
+          const rgb = Math.hypot(p.cx - q.cx, p.cy - q.cy);
+          let hist = 0;
+          for (let k = 0; k < 24; k++) hist += Math.abs(p.hist[k] - q.hist[k]);
+          pair[i][j] = pair[j][i] =
+            Math.min(125, rgb) +
+            0.33 * Math.abs(p.light - q.light) +
+            0.16 * hist;
+          // Repeated framing can survive a different exposure. Compare both the
+          // raw thumbnail and its exposure-normalized structure.
+          let delta = 0,
+            shape = 0;
+          for (let k = 0; k < p.sig.length; k++) delta += p.sig[k] - q.sig[k];
+          delta /= p.sig.length;
+          for (let k = 0; k < p.sig.length; k++)
+            shape += Math.abs(p.sig[k] - q.sig[k] - delta);
+          repeated[i][j] = repeated[j][i] =
+            Math.max(0, 29 - distance(p, q), 24 - shape / p.sig.length) * 1.55;
+        }
+      // Combine the four nearest neighbors, the rest of the panel and the
+      // target palette. A swap must improve the combined cost at both ends.
+      const neighbors = links.map((row, i) => {
+        const list = [];
+        for (let k = 0; k < n; k++) {
+          const same = panel(i) === panel(k),
+            near = row.get(k) || 0;
+          if (i !== k && (same || near))
+            list.push([
+              k,
+              near + (same ? 2.95 / per : 0),
+              near * 3 + (same ? 0.6 : 0),
+            ]);
+        }
+        return list;
+      });
+      function delta(order, i, j) {
+        const a = order[i],
+          b = order[j],
+          row = unary[panel(i)];
+        let v = row[b] - row[a];
+        for (const [k, w, r] of neighbors[i]) {
+          if (k === j) continue;
+          const other = order[k];
+          v +=
+            w * (pair[b][other] - pair[a][other]) +
+            r * (repeated[b][other] - repeated[a][other]);
+        }
+        return v;
+      }
+      function total(order) {
+        let v = 0;
+        for (let i = 0; i < n; i++) {
+          const a = order[i];
+          v += unary[panel(i)][a];
+          for (const [k, w, r] of neighbors[i])
+            if (k < i) v += w * pair[a][order[k]] + r * repeated[a][order[k]];
+        }
+        return v;
+      }
+      const initial = tiles.map((_, i) => i);
+      let winner = initial,
+        best = total(initial);
+      const swap = (a, i, j) => {
+        const t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+      };
+      // Different deterministic starts avoid getting stuck in a poor corner.
+      for (let seed = 0; seed < (per === 1 ? 1 : 3); seed++) {
+        const order = initial.slice();
+        if (seed)
+          for (let g = 0; g < 9; g++) {
+            const movable = order
+              .slice(g * per, (g + 1) * per)
+              .filter((i) => !tiles[i].locked);
+            const sorted = movable
+              .slice()
+              .sort((a, b) =>
+                seed === 1
+                  ? tiles[a].light - tiles[b].light
+                  : tiles[b].cx - tiles[a].cx,
+              );
+            movable.forEach((i, j) => (order[i] = sorted[j]));
+          }
+        for (let pass = 0; pass < 6; pass++) {
+          let moved = false;
+          for (let a = 0; a < n; a++) {
+            const i = pass % 2 ? n - a - 1 : a;
+            if (tiles[i].locked) continue;
+            let change = -0.01,
+              other = i;
+            for (let j = 0; j < tiles.length; j++) {
+              if (i === j || tiles[j].locked) continue;
+              // First settle each panel, then exchange between groups.
+              if (!pass && panel(i) !== panel(j)) continue;
+              const gain =
+                delta(order, i, j) + (j < n ? delta(order, j, i) : 0);
+              if (gain < change) {
+                change = gain;
+                other = j;
+              }
+            }
+            if (other !== i) {
+              swap(order, i, other);
+              moved = true;
+            }
+          }
+          if (!moved && pass > 0) break;
+        }
+        const result = total(order);
+        if (result < best) {
+          winner = order;
+          best = result;
+        }
+      }
+      for (let i = 0; i < n; i++) next[i] = tiles[winner[i]];
+    }
+    function fillGroups(next, distinct) {
+      const n = next.length,
+        per = n / 9;
+      const [, , w, h] = geometry(n, 3600)[0];
+      for (const p of distinct) cropColor(p, w / h);
+      const free = next.flatMap((p, i) => (p ? [] : [i]));
+      if (!free.length) return;
+      const pinned = new Set(next.filter(Boolean));
+      const available = distinct.filter((p) => !pinned.has(p));
+      // Suppress near-duplicates only when there are enough alternatives.
+      const hasSpares = available.length > free.length;
+      // Very similar photos should not consume positions that could go to
+      // other events. With no spares, use every explicitly chosen photo.
+      const redundancy = new Map();
+      if (hasSpares) {
+        const keep = [...pinned];
+        for (const p of available.slice().sort((a, b) => b.score - a.score)) {
+          let closest = Infinity;
+          for (const q of keep) {
+            closest = Math.min(closest, distance(p, q));
+            if (closest < 6) break;
+          }
+          if (closest < 15)
+            redundancy.set(p, closest < 6 ? 18 : (15 - closest) * 0.3);
+          else keep.push(p);
+        }
+      }
+      // When a target has enough good candidates, protect it from being
+      // crowded out by an abundant neighboring color. Fade this preference
+      // away when a palette is missing or there are no spare photos.
+      const support = targets.map((t) => {
+        if (!hasSpares) return 0;
+        let coverage = 0;
+        for (const p of available) {
+          if (redundancy.has(p)) continue;
+          coverage += p.sat * Math.max(0, 1 - hueDistance(p.hue, t) / 20);
+        }
+        return (
+          Math.min(1, coverage / per) *
+          Math.min(1, (available.length - free.length) / per)
+        );
+      });
+      const scores = targets.map((t, j) =>
+        available.map((p) => {
+          let d = hueDistance(p.hue, t);
+          if (palette === "classic") {
+            // Keep blues on the cool end even if the album is short of reds.
+            const h = p.hue > 270 ? p.hue - 360 : p.hue;
+            // Mixed greens photograph closer to yellow and most sky blues
+            // cluster within a narrow arc. Map the palette to measured hues.
+            const aim = [225, 214, 197, 148, 92, 61, 35, 22, 3][
+              flows[direction][1][j]
+            ];
+            d = Math.abs(h - (aim + (t - aim) * support[j]));
+          }
+          const a = 0.018 + 0.982 * p.sat;
+          return (
+            a *
+              (d / 44 + (d / 136) ** 2 + (support[j] * Math.min(d, 45)) / 24) +
+            Math.abs(p.light - levels[j]) / 85 +
+            (1 - p.sat) * (j === neutral ? 0 : 0.98) -
+            p.score * 1.35 +
+            (redundancy.get(p) || 0)
+          );
+        }),
+      );
+      // Refine each target with the group's measured color and brightness.
+      let centers = null;
+      for (let pass = 0; pass < 3; pass++) {
+        const costs = centers
+          ? scores.map((row, j) =>
+              row.map((v, k) => {
+                const p = available[k],
+                  q = centers[j];
+                return (
+                  v +
+                  0.024 * Math.hypot(p.cx - q.cx, p.cy - q.cy) +
+                  0.006 * Math.abs(p.light - q.light)
+                );
+              }),
+            )
+          : scores;
+        const assignment = matchTiles(
+          free.map((i) => costs[Math.floor(i / per)]),
+        );
+        free.forEach((i, k) => (next[i] = available[assignment[k]]));
+        centers = targets.map(() => ({ cx: 0, cy: 0, light: 0 }));
+        next.forEach((p, i) => {
+          const q = centers[Math.floor(i / per)];
+          q.cx += p.cx / per;
+          q.cy += p.cy / per;
+          q.light += p.light / per;
+        });
+      }
+      refineLayout(next, available, scores);
+    }
+
+    // Spread a dense hue cluster across its occupied panels, never across
+    // the whole rainbow. The signed correction travels with the photo.
+    function balanceColors(next) {
+      const order = flows[direction][1],
+        per = next.length / 9;
+      const vivid = next.filter((p) => p.sat > 0.17);
+      const rankByPhoto = new Map(
+        next.map((p, i) => [p, order[Math.floor(i / per)]]),
+      );
+      for (const [i, p] of next.entries()) {
+        if (p.locked) continue;
+        p.shift = 0;
+        if (p.sat <= 0.17) continue;
+        const near = vivid.filter((q) => hueDistance(p.hue, q.hue) < 23);
+        if (near.length < Math.max(3, vivid.length * 0.2)) continue;
+        const j = Math.floor(i / per),
+          rank = order[j];
+        const ranks = near.map((q) => rankByPhoto.get(q));
+        const lo = Math.min(...ranks),
+          hi = Math.max(...ranks);
+        if (hi === lo) continue;
+        const strength = Math.min(
+          1,
+          (near.length / Math.max(1, vivid.length)) * 2.25,
+        );
+        const sign = palette === "classic" || palette === "autumn" ? -1 : 1;
+        p.shift = Math.round(
+          9 * strength * sign * ((2 * (rank - lo)) / (hi - lo) - 1),
+        );
+      }
     }
     function arrange(current = false, manual = false) {
       const distinct = current
@@ -2764,43 +3534,8 @@
           if (p.locked) next[i] = p;
         });
       else pool.forEach((p) => (p.locked = false));
-      let candidates = distinct
-        .filter((p) => !next.includes(p))
-        .map((p) => ({ p, near: 100, c: targets.map((_, j) => cost(p, j)) }));
-      const update = (p) => {
-        for (const a of candidates) a.near = Math.min(a.near, distance(a.p, p));
-      };
-      next.filter(Boolean).forEach(update);
-      const per = n / 9;
-      for (let k = 0; k < per; k++)
-        for (const j of [0, 8, 2, 6, 4, 1, 7, 5, 3]) {
-          const index = j * per + k;
-          if (next[index]) continue;
-          let best = Infinity,
-            idx = 0;
-          candidates.forEach(({ p, near, c }, i) => {
-            const score =
-              c[j] + (near < 6 ? 1000 : Math.max(0, 32 - near) * 0.06);
-            if (score < best) {
-              idx = i;
-              best = score;
-            }
-          });
-          next[index] = candidates.splice(idx, 1)[0].p;
-          update(next[index]);
-        }
-      // Pairwise exchanges remove order bias while respecting pins.
-      for (let pass = 0; pass < 3; pass++)
-        for (let a = 0; a < n; a++)
-          for (let b = a + 1; b < n; b++) {
-            const i = Math.floor(a / per),
-              j = Math.floor(b / per),
-              p = next[a],
-              q = next[b];
-            if (i === j || p.locked || q.locked) continue;
-            if (cost(p, i) + cost(q, j) > cost(q, i) + cost(p, j) + 0.001)
-              [next[a], next[b]] = [q, p];
-          }
+      fillGroups(next, distinct);
+      balanceColors(next);
       slots = next;
       select(-1);
     }
@@ -2915,7 +3650,7 @@
         r[0] += (j % 3) * pitch;
         r[1] += Math.floor(j / 3) * pitch;
         draw(ctx, p.thumb, p, r);
-        grade(ctx, r, j, p);
+        if (!originalView || !mark) grade(ctx, r, j, p);
         if (!social && mark && (p.locked || i === selected)) {
           ctx.strokeStyle = i === selected ? "#ffdd89" : "#ffffff";
           ctx.lineWidth = 5;
@@ -2928,21 +3663,27 @@
         const qc = q.getContext("2d"),
           r = [0, 0, q.width, q.height];
         draw(qc, slots[selected].thumb, slots[selected], r);
-        grade(qc, r, Math.floor(selected / boxes.length), slots[selected]);
+        if (!originalView)
+          grade(qc, r, Math.floor(selected / boxes.length), slots[selected]);
       }
       $("strength").value = $("tone").value + "%";
-      $("mode").textContent = "入选 " + slots.length + " / " + pool.length;
+      $("mode").textContent = originalView
+        ? "原色预览"
+        : "入选 " + slots.length + " / " + pool.length;
+      $("clusterHint").hidden =
+        originalView || !+$("tone").value || !slots.some((p) => p.shift);
     }
     function select(i) {
       selected = i;
       $("editMsg").textContent = "";
-      swapping = false;
+      swapState(false);
       $("editor").hidden = i < 0;
       if (i >= 0) {
         const p = slots[i];
         toneUI(p);
 
-        $("change").disabled = pool.length === slots.length;
+        $("change").disabled =
+          p.locked || enabledPhotos().length === slots.length;
         $("name").textContent = String(i + 1).padStart(3, "0") + " · " + p.key;
         for (const key of ["x", "y", "rotate"]) $(key).value = p[key];
         $("angle").value = p.rotate + "°";
@@ -2954,12 +3695,16 @@
               cost(a, Math.floor((i * 9) / slots.length)) -
               cost(b, Math.floor((i * 9) / slots.length)),
           );
-        $("spares").textContent = "从 " + spare.length + " 张候选中替换";
+        $("candidates").hidden = !spare.length || p.locked;
+        $("candidates").open = false;
+        $("spares").textContent =
+          "从 " + spare.length + " 张备选中替换 · 相近色优先";
         $("tray").replaceChildren();
         for (const q of spare) {
           const b = document.createElement("button"),
             img = new Image();
           img.src = q.url ??= q.thumb.toDataURL("image/jpeg", 0.72);
+          img.loading = "lazy";
           img.alt = q.key;
           b.title = q.key;
           b.append(img);
@@ -2967,13 +3712,39 @@
             if (p.locked) return tell("请先解除锁定。");
             remember();
             slots[i] = q;
+            q.locked = true;
             select(i);
+            tell("已替换并锁定这一格，原图已转为备选。");
           };
           $("tray").append(b);
         }
       }
       preview();
     }
+
+    function swapState(on) {
+      swapping = on;
+      $("move").setAttribute("aria-pressed", String(on));
+      $("move").textContent = on ? "取消交换" : "交换位置";
+    }
+    function startSwap(i) {
+      if (swapping) {
+        select(-1);
+        tell("已取消交换。");
+        return;
+      }
+      if (social) switchMode(false);
+      if (i >= 0 && slots[i].locked) return tell("请先解除锁定。");
+      selected = i;
+      $("editor").hidden = true;
+      swapState(true);
+      preview();
+      tell(
+        i < 0 ? "依次点两张照片，交换它们的位置。" : "再点一张照片交换位置。",
+      );
+      $("grid").scrollIntoView({ block: "center" });
+    }
+    $("move").onclick = () => startSwap(selected);
     $("grid").onclick = (e) => {
       if (!slots.length || busy) return;
       if (social) {
@@ -2997,11 +3768,26 @@
         (Math.floor(y / pitch) * 3 + Math.floor(x / pitch)) * boxes.length + k;
       if (!slots[i]) return;
       if (swapping) {
-        if (slots[i].locked || slots[selected].locked)
-          return tell("请先解除锁定。");
+        if (slots[i].locked)
+          return tell("这张已锁定，请选另一张，或取消交换后点图解锁。");
+        if (selected < 0) {
+          selected = i;
+          preview();
+          tell("已选中第一张，请点要交换的另一张。");
+          return;
+        }
+        if (i === selected) {
+          select(-1);
+          tell("已取消交换。");
+          return;
+        }
         remember();
         [slots[i], slots[selected]] = [slots[selected], slots[i]];
-        tell("位置已交换。");
+        slots[i].locked = slots[selected].locked = true;
+        select(-1);
+        tell("已交换并锁定这两格。点图可以解锁。");
+        revealGrid();
+        return;
       }
       select(i);
       if (
@@ -3016,11 +3802,7 @@
       p.locked = !p.locked;
       select(selected);
     };
-    $("swap").onclick = () => {
-      swapping = !swapping;
-      if (swapping) $("grid").scrollIntoView({ block: "center" });
-      tell(swapping ? "点击另一张照片交换位置。" : "已取消交换。");
-    };
+    $("swap").onclick = () => startSwap(selected);
     $("reset").onclick = () => {
       remember();
       Object.assign(slots[selected], { x: 50, y: 50, rotate: 0 });
@@ -3044,7 +3826,7 @@
         tell(e.message || String(e));
       } finally {
         busy = false;
-        $("progress").hidden = true;
+        $("working").hidden = true;
         document.body.classList.remove("busy");
         document.querySelector("main").inert = false;
       }
@@ -3066,16 +3848,25 @@
       }
     }
     async function ingest(files, keys, append = false) {
-      $("progress").hidden = false;
-      $("progress").max = files.length;
+      await phase(
+        "正在读取照片",
+        0,
+        files.length * 1.6,
+        "共 " + files.length + " 张 · 本机处理",
+      );
       const next = append ? pool.slice() : [];
       const prior = next.length;
       let duplicates = 0;
       const names = new Map(next.map((p) => [p.key, p.file]));
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        $("progress").value = i + 1;
-        if (i % 5 === 0) tell("分析照片 " + (i + 1) + " / " + files.length);
+        if (i % 3 === 0)
+          progress(
+            "正在读取照片",
+            i,
+            files.length * 1.6,
+            i + 1 + " / " + files.length + " 张 · 本机处理",
+          );
         if (!/\.(jpe?g|webp|png|heic|heif|avif)$/i.test(file.name)) continue;
         let a;
         try {
@@ -3115,6 +3906,18 @@
         select(-1);
       }
       if (!isBatch()) {
+        if (
+          next.length >= 9 &&
+          !$("manualFirst").checked &&
+          (!prior || (prior < 9 && !slots.length && draft.size === pool.length))
+        ) {
+          reserve.clear();
+          draft = new Set(pool);
+          await compose(
+            skipped ? "跳过 " + skipped + " 个重复或不支持的文件。" : "",
+          );
+          return;
+        }
         gallery(!prior || !isGallery);
         $("notice").textContent =
           "已读取 " +
@@ -3122,7 +3925,9 @@
           " 张。" +
           (skipped
             ? "跳过 " + skipped + " 个重复或不支持的文件。HEIC 可先转成 JPEG。"
-            : "取消不想使用的照片，再点底部的排版按钮。");
+            : next.length < 9
+              ? "再追加 " + (9 - next.length) + " 张就能排版。"
+              : "取消不想使用的照片，再点底部的排版按钮。");
         window.scrollTo(0, 0);
         return;
       }
@@ -3174,11 +3979,12 @@
           if (existing && distance(existing, p) > 0)
             return tell("已有同名文件，请先重命名照片副本。");
           if (!existing) pool.push(p);
-          else existing.excluded = false;
           remember();
+          if (existing) existing.excluded = false;
           slots[selected] = existing || p;
+          slots[selected].locked = true;
           select(selected);
-          tell("已替换这一格，其他位置未动。");
+          tell("已替换并锁定这一格，其他位置未动。");
         } finally {
           img.close?.();
         }
@@ -3211,9 +4017,11 @@
           );
       });
     $("sort").onclick = () =>
-      run(() => {
+      run(async () => {
+        await phase("正在重新排版", 1, 2, "匹配色调与明暗");
         remember();
         arrange();
+        revealGrid();
         tell("已重排。点选照片可锁定或替换。");
       });
     function blob(c, fmt) {
@@ -3258,7 +4066,7 @@
       let offset = 0,
         bytes = 0;
       for (let i = 0; i < 9; i++) {
-        tell("正在导出 " + (i + 1) + " / 9");
+        progress("正在导出高清拼图", i, 9, i + 1 + " / 9 张");
         const data = await render(i, size, fmt),
           name = new TextEncoder().encode("0" + (i + 1) + "." + fmt);
         let crc = -1;
@@ -3566,11 +4374,13 @@
             saturation,
             exposure,
             match,
+            shift,
           }) => ({
             warmth,
             saturation,
             exposure,
             match,
+            shift,
             key,
             x,
             y,
@@ -3632,8 +4442,9 @@
             saturation = 0,
             exposure = 0,
             match = 0,
+            shift,
           }) => {
-            if (!validTune({ warmth, saturation, exposure, match }))
+            if (!validTune({ warmth, saturation, exposure, match, shift }))
               throw Error("单图色彩参数超出范围。");
             const p =
               by.get(key) ||
@@ -3659,6 +4470,7 @@
               saturation,
               exposure,
               match,
+              shift,
               locked: locked === true,
             };
           },
